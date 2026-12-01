@@ -578,8 +578,12 @@ public class BinaryStream {
     }
 
     public Item getSlot(int protocolId) {
+        return this.getSlot(protocolId, false);
+    }
+
+    private Item getSlot(int protocolId, boolean instanceItem) {
         if (protocolId >= ProtocolInfo.v1_26_40) {
-            return this.getNetworkItemStackDescriptor(protocolId, false);
+            return this.getNetworkItemStackDescriptor(protocolId, instanceItem);
         }
         int runtimeId = this.getVarInt();
         if (runtimeId == 0) {
@@ -614,7 +618,7 @@ public class BinaryStream {
         }
 
         int stackNetId = 0;
-        if (this.getBoolean()) { // hasNetId
+        if (!instanceItem && this.getBoolean()) { // hasNetId
             stackNetId = this.getVarInt();
         }
 
@@ -1843,8 +1847,8 @@ public class BinaryStream {
             case CRAFT_RESULTS_DEPRECATED -> new CraftResultsDeprecatedAction(
                     getArray(Item.class, s -> protocol >= ProtocolInfo.v1_26_40
                             ? s.readItemInstanceDescriptorV2168()
-                            : s.getSlot(protocol)),
-                    getByte()
+                            : s.getSlot(protocol, true)),
+                    getByte() & 0xff
             );
             case MINE_BLOCK -> new MineBlockAction(getVarInt(), getVarInt(),
                     protocol >= ProtocolInfo.v1_26_40 ? getLInt() : getVarInt());
