@@ -3,6 +3,8 @@ package cn.nukkit.inventory.request;
 import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.block.Block;
+import cn.nukkit.block.BlockAnvil;
+import cn.nukkit.block.BlockID;
 import cn.nukkit.event.block.AnvilDamageEvent;
 import cn.nukkit.event.block.AnvilDamageEvent.DamageCause;
 import cn.nukkit.event.inventory.RepairItemEvent;
@@ -154,18 +156,20 @@ public class CraftRecipeOptionalProcessor implements ItemStackRequestActionProce
             return;
         }
         Block block = player.getLevel().getBlock(holder.getFloorX(), holder.getFloorY(), holder.getFloorZ());
-        if (block.getId() != Block.ANVIL) {
+        if (!(block instanceof BlockAnvil)) {
             return;
         }
 
-        int oldDamage = block.getDamage() >= 8 ? 2 : block.getDamage() >= 4 ? 1 : 0;
-        int newDamage = !player.isCreative() && ThreadLocalRandom.current().nextInt(100) < 12
-                ? oldDamage + 1
-                : oldDamage;
-
-        if (newDamage != oldDamage) {
-            Block damaged = newDamage > 2 ? Block.get(Block.AIR)
-                    : Block.get(Block.ANVIL, (newDamage << 2) | (block.getDamage() & 3));
+        int blockId = block.getId();
+        int damagedId = switch (blockId) {
+            case BlockID.ANVIL -> BlockID.CHIPPED_ANVIL;
+            case BlockID.CHIPPED_ANVIL -> BlockID.DAMAGED_ANVIL;
+            case BlockID.DAMAGED_ANVIL -> BlockID.AIR;
+            default -> blockId;
+        };
+        if (damagedId != blockId && !player.isCreative() && ThreadLocalRandom.current().nextInt(100) < 12) {
+            Block damaged = damagedId == BlockID.AIR ? Block.get(BlockID.AIR)
+                    : Block.get(damagedId, block.getDamage() & 0x3);
             AnvilDamageEvent event = new AnvilDamageEvent(block, damaged, DamageCause.USE, player);
             if (event.call() && event.getNewBlock() != null) {
                 player.getLevel().setBlock(block, event.getNewBlock(), true);
