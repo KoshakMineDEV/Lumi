@@ -111,11 +111,11 @@ public class InventoryTransactionPacket extends DataPacket {
             //TODO
         }
 
-        if (this.protocol >= ProtocolInfo.v1_26_30) {
+        if (this.protocol >= ProtocolInfo.v1_26_30 && this.protocol < ProtocolInfo.v1_26_50) {
             this.putBoolean(true);
         }
         this.putUnsignedVarInt(this.transactionType);
-        if (this.protocol >= ProtocolInfo.v1_26_30) {
+        if (this.protocol >= ProtocolInfo.v1_26_30 && this.protocol < ProtocolInfo.v1_26_50) {
             this.putBoolean(true);
         }
         this.putUnsignedVarInt(this.actions.length);
@@ -146,6 +146,9 @@ public class InventoryTransactionPacket extends DataPacket {
                     this.putBlockFace(useItemData.face);
                 }
                 this.putVarInt(useItemData.hotbarSlot);
+                if (this.protocol >= ProtocolInfo.v1_26_50) {
+                    this.putByte((byte) 0); // main hand, single byte
+                }
                 if (this.protocol >= ProtocolInfo.v1_26_30) {
                     this.putNetworkItemStackDescriptor(protocol, useItemData.itemInHand);
                 } else {
@@ -171,6 +174,9 @@ public class InventoryTransactionPacket extends DataPacket {
                 this.putEntityRuntimeId(useItemOnEntityData.entityRuntimeId);
                 this.putTransactionActionType(useItemOnEntityData.actionType);
                 this.putVarInt(useItemOnEntityData.hotbarSlot);
+                if (this.protocol >= ProtocolInfo.v1_26_60) {
+                    this.putByte((byte) useItemOnEntityData.hand);
+                }
                 if (this.protocol >= ProtocolInfo.v1_26_30) {
                     this.putNetworkItemStackDescriptor(protocol, useItemOnEntityData.itemInHand);
                 } else {
@@ -190,6 +196,9 @@ public class InventoryTransactionPacket extends DataPacket {
                     this.putSlot(protocol, releaseItemData.itemInHand);
                 }
                 this.putVector3f(releaseItemData.headRot.asVector3f());
+                if (this.protocol >= ProtocolInfo.v1_26_60) {
+                    this.putByte((byte) releaseItemData.hand);
+                }
                 break;
             default:
                 throw new RuntimeException("Unknown transaction type " + this.transactionType);
@@ -207,13 +216,13 @@ public class InventoryTransactionPacket extends DataPacket {
             this.readLegacySlots();
         }
 
-        if (this.protocol >= ProtocolInfo.v1_26_30 && !this.getBoolean()) {
+        if (this.protocol >= ProtocolInfo.v1_26_30 && this.protocol < ProtocolInfo.v1_26_50 && !this.getBoolean()) {
             throw new IllegalStateException("Expected InventoryTransactionType");
         }
 
         this.transactionType = (int) this.getUnsignedVarInt();
 
-        if (this.protocol >= ProtocolInfo.v1_26_30 && !this.getBoolean()) {
+        if (this.protocol >= ProtocolInfo.v1_26_30 && this.protocol < ProtocolInfo.v1_26_50 && !this.getBoolean()) {
             throw new IllegalStateException("Expected InventoryActionData");
         }
 
@@ -237,6 +246,10 @@ public class InventoryTransactionPacket extends DataPacket {
                 itemData.blockPos = this.getBlockVector3();
                 itemData.face = this.protocol >= ProtocolInfo.v1_26_30 ? BlockFace.fromIndex(this.getByte() & 0xff) : this.getBlockFace();
                 itemData.hotbarSlot = this.getVarInt();
+                if (this.protocol >= ProtocolInfo.v1_26_50) {
+                    // hand (main/off-hand) added in v2192, single byte (corrected by CB #355, not VarUInt)
+                    itemData.hand = this.getByte();
+                }
                 itemData.itemInHand = this.protocol >= ProtocolInfo.v1_26_30 ? this.getNetworkItemStackDescriptor(this.protocol) : this.getSlot(this.protocol);
                 itemData.playerPos = this.getVector3f().asVector3();
                 itemData.clickPos = this.getVector3f();
@@ -256,6 +269,9 @@ public class InventoryTransactionPacket extends DataPacket {
                 useItemOnEntityData.entityRuntimeId = this.getEntityRuntimeId();
                 useItemOnEntityData.actionType = this.getTransactionActionType();
                 useItemOnEntityData.hotbarSlot = this.getVarInt();
+                if (this.protocol >= ProtocolInfo.v1_26_60) {
+                    useItemOnEntityData.hand = this.getByte() & 0xff;
+                }
                 useItemOnEntityData.itemInHand = this.protocol >= ProtocolInfo.v1_26_30 ? this.getNetworkItemStackDescriptor(this.protocol) : this.getSlot(this.protocol);
                 useItemOnEntityData.playerPos = this.getVector3f().asVector3();
                 useItemOnEntityData.clickPos = this.getVector3f().asVector3();
@@ -269,6 +285,9 @@ public class InventoryTransactionPacket extends DataPacket {
                 releaseItemData.hotbarSlot = getVarInt();
                 releaseItemData.itemInHand = this.protocol >= ProtocolInfo.v1_26_30 ? this.getNetworkItemStackDescriptor(this.protocol) : this.getSlot(this.protocol);
                 releaseItemData.headRot = this.getVector3f().asVector3();
+                if (this.protocol >= ProtocolInfo.v1_26_60) {
+                    releaseItemData.hand = this.getByte() & 0xff;
+                }
 
                 this.transactionData = releaseItemData;
                 break;

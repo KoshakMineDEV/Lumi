@@ -114,7 +114,7 @@ public abstract class ItemTool extends Item implements ItemDurable {
             return true;
         }
 
-        if ((entity != null) && !this.isSword()) {
+        if ((entity != null) && !this.isSword() && !this.isMace()) {
             this.meta += 2;
         } else {
             this.meta++;

@@ -2,8 +2,10 @@ package cn.nukkit.level.format.leveldb.updater;
 
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import cn.nukkit.level.format.leveldb.ConnectionStateMigration;
 import org.cloudburstmc.blockstateupdater.BlockStateUpdater;
 import org.cloudburstmc.blockstateupdater.util.tagupdater.CompoundTagUpdaterContext;
+import org.cloudburstmc.nbt.NbtMap;
 
 import static cn.nukkit.level.format.leveldb.LevelDBConstants.*;
 
@@ -15,6 +17,10 @@ import static cn.nukkit.level.format.leveldb.LevelDBConstants.*;
 public class BlockStateUpdaterVanilla implements BlockStateUpdater {
 
     public static final BlockStateUpdater INSTANCE = new BlockStateUpdaterVanilla();
+
+    public static boolean requiresConnectionStateRefresh(NbtMap state) {
+        return ConnectionStateMigration.requiresLegacyRefresh(state);
+    }
 
     @Override
     public void registerUpdaters(CompoundTagUpdaterContext ctx) {

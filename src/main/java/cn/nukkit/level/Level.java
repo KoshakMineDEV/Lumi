@@ -46,6 +46,7 @@ import cn.nukkit.level.particle.ItemBreakParticle;
 import cn.nukkit.level.particle.Particle;
 import cn.nukkit.level.persistence.PersistentDataContainer;
 import cn.nukkit.level.persistence.impl.DelegatePersistentDataContainer;
+import cn.nukkit.level.redstone.WireUpdateHandler;
 import cn.nukkit.level.sound.Sound;
 import cn.nukkit.level.util.BlockUpdateEntry;
 import cn.nukkit.level.util.PortalCreator;
@@ -286,6 +287,7 @@ public class Level implements ChunkManager, Metadatable {
     private final Int2ObjectOpenHashMap<Object> changeBlocksFullMap = new Int2ObjectOpenHashMap<>();
 
     private final BlockUpdateScheduler updateQueue;
+    private WireUpdateHandler wireUpdateHandler;
     private final Queue<QueuedUpdate> normalUpdateQueue = new ConcurrentLinkedDeque<>();
     private final Map<Long, Set<Integer>> lightQueue = new ConcurrentHashMap<>(8, 0.9f, 1);
 
@@ -1640,13 +1642,24 @@ public class Level implements ChunkManager, Metadatable {
         this.updateAroundRedstone(pos, null);
     }
 
+    public WireUpdateHandler getWireUpdateHandler() {
+        if (this.wireUpdateHandler == null) {
+            this.wireUpdateHandler = new WireUpdateHandler(this);
+        }
+        return this.wireUpdateHandler;
+    }
+
+    public void updateRedstoneBlock(@NotNull Block block) {
+        block.onUpdate(BLOCK_UPDATE_REDSTONE);
+    }
+
     public void updateAroundRedstone(@NotNull Vector3 pos, @Nullable BlockFace ignoredFace) {
         for (BlockFace side : BlockFace.values()) {
             if (ignoredFace != null && side == ignoredFace) {
                 continue;
             }
 
-            this.getBlock(pos.getSideVec(side)).onUpdate(BLOCK_UPDATE_REDSTONE);
+            this.updateRedstoneBlock(this.getBlock(pos.getSideVec(side)));
         }
     }
 
@@ -2083,7 +2096,7 @@ public class Level implements ChunkManager, Metadatable {
     }
 
     public Block getBlock(FullChunk chunk, int x, int y, int z, int layer, boolean load) {
-        int[] fullState;
+        int fullId = 0;
         if (isYInRange(y)) {
             int cx = x >> 4;
             int cz = z >> 4;
@@ -2095,15 +2108,18 @@ public class Level implements ChunkManager, Metadatable {
                 }
             }
             if (chunk != null) {
-                fullState = chunk.getBlockState(x & 0xF, y, z & 0xF, layer);
-            } else {
-                fullState = new int[]{0, 0};
+                fullId = chunk.getFullBlock(x & 0xF, y, z & 0xF, layer);
             }
-        } else {
-            fullState = new int[]{0, 0};
         }
 
-        Block block = Block.get(fullState[0], fullState[1]);
+        Block block;
+        if (fullId >= 0) {
+            block = Block.get(fullId >>> Block.DATA_BITS, fullId & Block.DATA_MASK);
+        } else {
+            // Preserve legacy/custom fallback handling for states outside the packed ID range.
+            int[] state = chunk.getBlockState(x & 0xF, y, z & 0xF, layer);
+            block = Block.get(state[0], state[1]);
+        }
         block.x = x;
         block.y = y;
         block.z = z;
@@ -2299,6 +2315,10 @@ public class Level implements ChunkManager, Metadatable {
         block.z = z;
         block.level = this;
         block.layer = layer;
+
+        if (layer == 0 && this.wireUpdateHandler != null) {
+            this.wireUpdateHandler.onBlockChanged(blockPrevious, block);
+        }
 
         try {
             for (Consumer<Block> callback : this.callbackBlockSet.values()) {
@@ -3106,6 +3126,7 @@ public class Level implements ChunkManager, Metadatable {
     public void setBlockIdAt(int x, int y, int z, int layer, int id) {
         BaseFullChunk chunk = this.getChunk(x >> 4, z >> 4, true);
         chunk.setBlockId(x & 0x0f, ensureY(y), z & 0x0f, layer, id & Block.ID_MASK);
+        if (layer == 0 && this.wireUpdateHandler != null) this.wireUpdateHandler.onBlockChanged(x, ensureY(y), z);
         chunk.setDirty(true);
         addBlockChange(x, y, z);
         temporalVector.setComponents(x, y, z);
@@ -3126,6 +3147,7 @@ public class Level implements ChunkManager, Metadatable {
         boolean changed = chunk.setBlockAtLayer(x & 0x0f, ensureY(y), z & 0x0f, layer, id & Block.ID_MASK, data & Block.DATA_MASK);
         chunk.setBlockId(x & 0x0f, ensureY(y), z & 0x0f, id & Block.ID_MASK);
         chunk.setBlockData(x & 0x0f, ensureY(y), z & 0x0f, data & Block.DATA_MASK);
+        if (layer == 0 && this.wireUpdateHandler != null) this.wireUpdateHandler.onBlockChanged(x, ensureY(y), z);
         chunk.setDirty(true);
         addBlockChange(x, y, z);
         temporalVector.setComponents(x, y, z);
@@ -3166,6 +3188,7 @@ public class Level implements ChunkManager, Metadatable {
     public void setBlockDataAt(int x, int y, int z, int layer, int data) {
         BaseFullChunk chunk = this.getChunk(x >> 4, z >> 4, true);
         chunk.setBlockData(x & 0x0f, ensureY(y), z & 0x0f, layer, data & Block.DATA_MASK);
+        if (layer == 0 && this.wireUpdateHandler != null) this.wireUpdateHandler.onBlockChanged(x, ensureY(y), z);
         chunk.setDirty(true);
         addBlockChange(x, y, z);
         temporalVector.setComponents(x, y, z);
@@ -3284,6 +3307,11 @@ public class Level implements ChunkManager, Metadatable {
             } else {
                 chunk.setProvider(levelProvider);
                 this.setChunk(x, z, chunk, false);
+            }
+            BaseFullChunk mounted = this.getChunkIfLoaded(x, z);
+            if (mounted != null && mounted.isPopulated()) {
+                this.refreshChunkConnectionStates(x, z, mounted);
+                this.retryPendingConnectionRefreshForNeighbours(x, z);
             }
         } finally {
             this.providerLock.readLock().unlock();
@@ -3736,6 +3764,95 @@ public class Level implements ChunkManager, Metadatable {
         this.chunkRequestInternal(chunkRequests);
     }
 
+    private void refreshChunkConnectionStates(int chunkX, int chunkZ, BaseFullChunk chunk) {
+        if (!chunk.isConnectionStateRefreshPending() || !chunk.isPopulated()
+                || !this.areHorizontalNeighboursPopulated(chunkX, chunkZ)) {
+            return;
+        }
+
+        try {
+            int baseX = chunkX << 4;
+            int baseZ = chunkZ << 4;
+            for (int y = this.getMinBlockY(); y <= this.getMaxBlockY(); y++) {
+                for (int x = 0; x < 16; x++) {
+                    for (int z = 0; z < 16; z++) {
+                        int id = chunk.getBlockId(x, y, z);
+                        if (id == BlockID.AIR || id >= Registries.BLOCK.getListSize()) {
+                            continue;
+                        }
+                        Class<? extends Block> type = Registries.BLOCK.getClass(id);
+                        if (!supportsConnectionStateRefresh(type)) {
+                            continue;
+                        }
+
+                        Block block = this.getBlock(baseX + x, y, baseZ + z, 0, false);
+                        boolean changed;
+                        if (block instanceof BlockStairs stairs) {
+                            changed = stairs.autoConfigureState();
+                        } else if (block instanceof BlockFence fence) {
+                            changed = fence.updateConnections();
+                        } else if (block instanceof BlockThin thin) {
+                            changed = thin.updateConnections();
+                        } else if (block instanceof BlockTripWire tripWire) {
+                            changed = tripWire.updateConnections();
+                        } else if (block instanceof BlockChorusPlant chorus) {
+                            changed = chorus.updateConnections();
+                        } else if (block instanceof BlockRedstoneWire wire) {
+                            changed = wire.updateConnections();
+                        } else if (block instanceof BlockFire fire) {
+                            changed = fire.updateConnections();
+                        } else {
+                            continue;
+                        }
+                        if (changed) {
+                            this.setBlock(block, 0, block, true, false);
+                        }
+                    }
+                }
+            }
+            chunk.setConnectionStateRefreshPending(false);
+            chunk.setChanged();
+        } catch (Throwable error) {
+            this.server.getLogger().error("Failed to refresh connection states in chunk " + chunkX + ", " + chunkZ
+                    + " of level " + this.getFolderName(), error);
+        }
+    }
+
+    private static boolean supportsConnectionStateRefresh(Class<? extends Block> type) {
+        return type != null && (BlockStairs.class.isAssignableFrom(type)
+                || BlockFence.class.isAssignableFrom(type)
+                || BlockTripWire.class.isAssignableFrom(type)
+                || BlockChorusPlant.class.isAssignableFrom(type)
+                || BlockRedstoneWire.class.isAssignableFrom(type)
+                || type == BlockFire.class
+                || (BlockThin.class.isAssignableFrom(type)
+                && !BlockHardGlassPane.class.isAssignableFrom(type)));
+    }
+
+    private boolean areHorizontalNeighboursPopulated(int x, int z) {
+        return this.isChunkLoadedAndPopulated(x + 1, z) && this.isChunkLoadedAndPopulated(x - 1, z)
+                && this.isChunkLoadedAndPopulated(x, z + 1) && this.isChunkLoadedAndPopulated(x, z - 1);
+    }
+
+    private boolean isChunkLoadedAndPopulated(int x, int z) {
+        BaseFullChunk chunk = this.getChunkIfLoaded(x, z);
+        return chunk != null && chunk.isPopulated();
+    }
+
+    private void retryPendingConnectionRefreshForNeighbours(int x, int z) {
+        this.retryPendingConnectionRefresh(x + 1, z);
+        this.retryPendingConnectionRefresh(x - 1, z);
+        this.retryPendingConnectionRefresh(x, z + 1);
+        this.retryPendingConnectionRefresh(x, z - 1);
+    }
+
+    private void retryPendingConnectionRefresh(int x, int z) {
+        BaseFullChunk chunk = this.getChunkIfLoaded(x, z);
+        if (chunk != null && chunk.isConnectionStateRefreshPending()) {
+            this.refreshChunkConnectionStates(x, z, chunk);
+        }
+    }
+
     private void chunkRequestInternal(Long2ObjectMap<IntSet> chunkRequests) {
         for (long index : chunkRequests.keySet()) {
             IntSet protocols = new IntOpenHashSet(chunkRequests.get(index));
@@ -3745,6 +3862,7 @@ public class Level implements ChunkManager, Metadatable {
             for (int protocol : chunkRequests.get(index)) {
                 BaseFullChunk chunk = this.getChunk(x, z);
                 if (chunk != null) {
+                    this.refreshChunkConnectionStates(x, z, chunk);
                     BatchPacket packet = chunk.getChunkPacket(protocol);
                     if (packet != null) {
                         //this.sendChunk(x, z, index, packet);
@@ -3925,6 +4043,11 @@ public class Level implements ChunkManager, Metadatable {
             }
 
             chunk.initChunk();
+
+            this.refreshChunkConnectionStates(x, z, chunk);
+            if (chunk.isPopulated()) {
+                this.retryPendingConnectionRefreshForNeighbours(x, z);
+            }
 
             if (!chunk.isLightPopulated()
                     && chunk.isPopulated()
@@ -4977,7 +5100,11 @@ public class Level implements ChunkManager, Metadatable {
     }
 
     private int getChunkProtocol(int protocol) {
-        if (protocol >= ProtocolInfo.v1_26_40) {
+        if (protocol >= ProtocolInfo.v1_26_60) {
+            return ProtocolInfo.v1_26_60;
+        } else if (protocol >= ProtocolInfo.v1_26_50) {
+            return ProtocolInfo.v1_26_50;
+        } else if (protocol >= ProtocolInfo.v1_26_40) {
             return ProtocolInfo.v1_26_40;
         } else if (protocol >= ProtocolInfo.v1_26_30) {
             return ProtocolInfo.v1_26_30;
@@ -5059,7 +5186,9 @@ public class Level implements ChunkManager, Metadatable {
         if (chunk == ProtocolInfo.v1_26_10) if (player < ProtocolInfo.v1_26_20) return true;
         if (chunk == ProtocolInfo.v1_26_20) if (player < ProtocolInfo.v1_26_30) return true;
         if (chunk == ProtocolInfo.v1_26_30) return player >= ProtocolInfo.v1_26_30 && player < ProtocolInfo.v1_26_40;
-        if (chunk == ProtocolInfo.v1_26_40) return player >= ProtocolInfo.v1_26_40;
+        if (chunk == ProtocolInfo.v1_26_40) return player >= ProtocolInfo.v1_26_40 && player < ProtocolInfo.v1_26_50;
+        if (chunk == ProtocolInfo.v1_26_50) return player >= ProtocolInfo.v1_26_50 && player < ProtocolInfo.v1_26_60;
+        if (chunk == ProtocolInfo.v1_26_60) return player >= ProtocolInfo.v1_26_60;
         return false; //TODO Multiversion  Remember to update when block palette changes
     }
 
