@@ -455,6 +455,7 @@ public abstract class Entity extends Location implements Metadatable {
 
         initEntityIdentifiers(ProtocolInfo.v1_20_0_23, AvailableEntityIdentifiersPacket.TAG);
         initEntityIdentifiers(ProtocolInfo.v1_21_130, AvailableEntityIdentifiersPacket.TAG_898);
+        initEntityIdentifiers(ProtocolInfo.v1_26_70, AvailableEntityIdentifiersPacket.TAG_2259);
     }
 
     public final Map<Integer, Player> hasSpawned = new ConcurrentHashMap<>();
@@ -1018,7 +1019,7 @@ public abstract class Entity extends Location implements Metadatable {
                 return;
             }
 
-            if (this instanceof Player player && effect.getId() != null) {
+            if (this instanceof Player player && effect.getId() != null && type.isSupportedOn(player.protocol)) {
                 MobEffectPacket packet = new MobEffectPacket();
                 packet.eid = player.getId();
                 packet.effectId = effect.getId();
@@ -1085,7 +1086,7 @@ public abstract class Entity extends Location implements Metadatable {
             return;
         }
 
-        if (this instanceof Player player && effect.getId() != null) {
+        if (this instanceof Player player && effect.getId() != null && effect.getType().isSupportedOn(player.protocol)) {
             MobEffectPacket packet = new MobEffectPacket();
             packet.eid = player.getId();
             packet.effectId = effect.getId();
@@ -1262,6 +1263,9 @@ public abstract class Entity extends Location implements Metadatable {
     }
 
     private static int correctEntityIdentifiersProtocol(int protocolId) {
+        if (protocolId >= ProtocolInfo.v1_26_70) {
+            return ProtocolInfo.v1_26_70;
+        }
         if (protocolId >= ProtocolInfo.v1_21_130) {
             return ProtocolInfo.v1_21_130;
         }
@@ -1469,7 +1473,7 @@ public abstract class Entity extends Location implements Metadatable {
 
     public void sendPotionEffects(Player player) {
         for (Effect effect : effects.values()) {
-            if (effect.getId() != null) {
+            if (effect.getId() != null && effect.getType().isSupportedOn(player.protocol)) {
                 MobEffectPacket packet = new MobEffectPacket();
                 packet.eid = this.getId();
                 packet.effectId = effect.getId();

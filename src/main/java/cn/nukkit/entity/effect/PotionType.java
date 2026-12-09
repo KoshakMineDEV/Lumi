@@ -104,6 +104,8 @@ public record PotionType(String name, String stringId, int id, int level, Potion
     public static final PotionType WEAVING = new PotionType("Weaving", "minecraft:weaving", 44, PotionEffects.EMPTY);
     public static final PotionType OOZING = new PotionType("Oozing", "minecraft:oozing", 45, PotionEffects.EMPTY);
     public static final PotionType INFESTED = new PotionType("Infested", "minecraft:infested", 46, PotionEffects.EMPTY);
+    public static final PotionType FREEZING = new PotionType("Freezing", "minecraft:freezing", 47, PotionEffects.FREEZING);
+    public static final PotionType FREEZING_LONG = new PotionType("Long Freezing", "minecraft:long_freezing", 48, PotionEffects.FREEZING_LONG);
 
     public List<Effect> getEffects(boolean splash) {
         return effects.getEffects(splash);

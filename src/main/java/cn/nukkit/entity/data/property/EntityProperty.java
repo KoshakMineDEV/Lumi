@@ -4,6 +4,8 @@ import cn.nukkit.nbt.NBTIO;
 import cn.nukkit.nbt.tag.CompoundTag;
 import cn.nukkit.nbt.tag.ListTag;
 import cn.nukkit.nbt.tag.StringTag;
+import cn.nukkit.nbt.tag.Tag;
+import cn.nukkit.network.protocol.ProtocolInfo;
 import cn.nukkit.network.protocol.SyncEntityPropertyPacket;
 
 import java.io.IOException;
@@ -18,7 +20,9 @@ public abstract class EntityProperty {
     private static final String PROPERTIES_KEY = "properties";
 
     private static final Map<String, List<EntityProperty>> entityPropertyMap = new HashMap<>();
-    private static List<SyncEntityPropertyPacket> packetCache = new ArrayList<>();
+    private static List<SyncEntityPropertyPacket> packetCache = List.of();
+    private static List<SyncEntityPropertyPacket> packetCache2259 = List.of();
+    private static CompoundTag vanillaProperties2259;
     private static CompoundTag playerPropertyCache = new CompoundTag("");
 
     private final String identifier;
@@ -56,6 +60,12 @@ public abstract class EntityProperty {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+        try (var stream = EntityProperty.class.getClassLoader()
+                .getResourceAsStream("gamedata/entity/entity_properties_2259.nbt")) {
+            vanillaProperties2259 = NBTIO.readCompressed(stream);
+        } catch (IOException e) {
+            throw new IllegalStateException("Unable to load entity properties for protocol 2259", e);
+        }
     }
 
     public static boolean register(String entityIdentifier, EntityProperty property) {
@@ -70,14 +80,43 @@ public abstract class EntityProperty {
 
     public static void buildPacket() {
         List<SyncEntityPropertyPacket> packetList = new ArrayList<>();
+        Map<String, CompoundTag> properties2259 = new LinkedHashMap<>();
+        if (vanillaProperties2259 != null) {
+            for (Tag entry : vanillaProperties2259.getTags().values()) {
+                if (entry instanceof CompoundTag tag) {
+                    properties2259.put(tag.getString("type"), tag.clone());
+                }
+            }
+        }
         for (Map.Entry<String, List<EntityProperty>> entry : entityPropertyMap.entrySet()) {
             ListTag<CompoundTag> listProperty = buildPropertyList(entry.getValue());
             CompoundTag nbt = new CompoundTag().putList(PROPERTIES_KEY, listProperty).putString("type", entry.getKey());
             SyncEntityPropertyPacket packet = new SyncEntityPropertyPacket();
             packet.setData(nbt);
             packetList.add(packet);
+
+            CompoundTag vanilla = properties2259.putIfAbsent(entry.getKey(), nbt);
+            if (vanilla != null) {
+                Map<String, CompoundTag> vanillaByName = new LinkedHashMap<>();
+                for (CompoundTag property : vanilla.getList(PROPERTIES_KEY, CompoundTag.class).getAll()) {
+                    vanillaByName.put(property.getString("name"), property);
+                }
+                ListTag<CompoundTag> merged = new ListTag<>();
+                // Keep the indices assigned to the properties registered on the server.
+                for (CompoundTag property : listProperty.getAll()) {
+                    CompoundTag definition = vanillaByName.remove(property.getString("name"));
+                    merged.add(definition == null ? property : definition);
+                }
+                vanillaByName.values().forEach(merged::add);
+                vanilla.putList(PROPERTIES_KEY, merged);
+            }
         }
         packetCache = packetList;
+        packetCache2259 = properties2259.values().stream().map(nbt -> {
+            SyncEntityPropertyPacket packet = new SyncEntityPropertyPacket();
+            packet.setData(nbt);
+            return packet;
+        }).toList();
     }
 
     public static void buildPlayerProperty() {
@@ -92,6 +131,10 @@ public abstract class EntityProperty {
 
     public static List<SyncEntityPropertyPacket> getPacketCache() {
         return packetCache;
+    }
+
+    public static List<SyncEntityPropertyPacket> getPacketCache(int protocol) {
+        return protocol >= ProtocolInfo.v1_26_70 ? packetCache2259 : packetCache;
     }
 
     public static CompoundTag getPlayerPropertyCache() {

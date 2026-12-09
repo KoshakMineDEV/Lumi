@@ -1,7 +1,5 @@
 package cn.nukkit.item;
 
-import cn.nukkit.network.protocol.ProtocolInfo;
-
 /**
  * @author MagicDroidX
  * Nukkit Project
@@ -37,6 +35,6 @@ public class ItemArrow extends Item {
         if (damage <= 42) {
             return true;
         }
-        return protocolId >= ProtocolInfo.v1_21_0;
+        return ItemPotion.isPotionMetaSupported(this.getPotionId(), protocolId);
     }
 }

@@ -23,8 +23,9 @@ public class EmoteListPacket extends DataPacket {
     @Override
     public void decode() throws DataPacketDecodeException {
         this.runtimeId = this.getEntityRuntimeId();
-        int size = (int) this.getUnsignedVarInt();
-        if (size > 15) {
+        long size = this.getUnsignedVarInt();
+        int max = this.protocol >= ProtocolInfo.v1_26_70 ? 6 : 15;
+        if (size > max) {
             throw new DataPacketDecodeException("Too big EmoteListPacket: " + size);
         }
         for (int i = 0; i < size; i++) {

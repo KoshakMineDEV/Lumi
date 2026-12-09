@@ -50,7 +50,8 @@ public class GlobalBlockPalette {
             ProtocolInfo.v1_26_30,
             ProtocolInfo.v1_26_40,
             ProtocolInfo.v1_26_50,
-            ProtocolInfo.v1_26_60
+            ProtocolInfo.v1_26_60,
+            ProtocolInfo.v1_26_70
     };
 
     static {

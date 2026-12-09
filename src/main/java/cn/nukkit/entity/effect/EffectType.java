@@ -1,5 +1,6 @@
 package cn.nukkit.entity.effect;
 
+import cn.nukkit.network.protocol.ProtocolInfo;
 import cn.nukkit.registry.Registries;
 
 /**
@@ -66,6 +67,12 @@ public record EffectType(String stringId, Integer id) {
     public static final EffectType VILLAGE_HERO = new EffectType("village_hero", 29);
 
     public static final EffectType DARKNESS = new EffectType("darkness", 30);
+
+    public static final EffectType FREEZING = new EffectType("freezing", 38);
+
+    public boolean isSupportedOn(int protocol) {
+        return !FREEZING.equals(this) || protocol >= ProtocolInfo.v1_26_70;
+    }
 
     public static EffectType get(String stringId) {
         return Registries.EFFECT.getType(stringId);

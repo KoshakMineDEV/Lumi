@@ -1886,7 +1886,8 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
             }
         }
 
-        if (this.getFreezingTicks() < 140 && powderSnow) {
+        boolean freezing = powderSnow || this.shouldFreezeFromEffect();
+        if (this.getFreezingTicks() < 140 && freezing) {
             if (getFreezingTicks() == 0) {
                 this.setSprinting(false);
             }
@@ -1896,7 +1897,7 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
                 this.addMovementSpeedModifier(new EntityMovementSpeedModifier("minecraft:freezing", getFreezingTicks() * (float) -3.58e-4, EntityMovementSpeedModifier.Operation.ADD));
             }
         }
-        if (!powderSnow) {
+        if (!freezing) {
             if (this.getFreezingTicks() > 0) {
                 this.addFreezingTicks(-1);
                 this.addMovementSpeedModifier(new EntityMovementSpeedModifier("minecraft:freezing", getFreezingTicks() * (float) -3.58e-4, EntityMovementSpeedModifier.Operation.ADD));
@@ -2874,16 +2875,17 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
 
         try {
             //注册实体属性
-            for (SyncEntityPropertyPacket pk : EntityProperty.getPacketCache()) {
+            for (SyncEntityPropertyPacket pk : EntityProperty.getPacketCache(this.protocol)) {
                 this.dataPacket(pk);
             }
             ItemComponentPacket itemComponentPacket = new ItemComponentPacket();
             if (this.protocol >= ProtocolInfo.v1_21_60) {
-                Collection<ItemComponentPacket.ItemDefinition> vanillaItems = RuntimeItems.getMapping(this.protocol).getVanillaItemDefinitions();
+                RuntimeItemMapping mapping = RuntimeItems.getMapping(this.protocol);
+                Collection<ItemComponentPacket.ItemDefinition> vanillaItems = mapping.getVanillaItemDefinitions();
                 Set<Entry<String, CustomItemDefinition>> itemDefinitions = Registries.ITEM.getCustomItemDefinition().entrySet();
                 List<ItemComponentPacket.ItemDefinition> entries = new ArrayList<>(vanillaItems.size() + itemDefinitions.size());
                 entries.addAll(vanillaItems);
-                if (this.server.getSettings().features().enableExperimentMode() && !itemDefinitions.isEmpty()) {
+                if (this.server.getSettings().features().enableExperimentMode()) {
                     for (Entry<String, CustomItemDefinition> entry : itemDefinitions) {
                         try {
                             Item item = Item.get(entry.getKey());
@@ -2896,6 +2898,15 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
                             ));
                         } catch (Exception e) {
                             log.error("ItemComponentPacket encoding error", e);
+                        }
+                    }
+                    if (this.protocol >= ProtocolInfo.v1_26_70) {
+                        for (RuntimeItemMapping.RuntimeEntry entry : mapping.getItemPaletteEntries()) {
+                            if (entry.isCustomItem() && !Registries.ITEM.getCustomItemDefinition()
+                                    .containsKey(entry.getIdentifier())) {
+                                entries.add(new ItemComponentPacket.ItemDefinition(
+                                        entry.getIdentifier(), entry.getRuntimeId(), false, 2, null));
+                            }
                         }
                     }
                 }

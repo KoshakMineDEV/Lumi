@@ -51,14 +51,15 @@ public interface ProtocolInfo {
     int v1_26_45 = 2170; // protocol version
     int v1_26_50 = 2193;
     int v1_26_60 = 2225;
+    int v1_26_70 = 2259;
 
-    int CURRENT_PROTOCOL = Utils.dynamic(v1_26_60);
+    int CURRENT_PROTOCOL = Utils.dynamic(v1_26_70);
 
     List<Integer> SUPPORTED_PROTOCOLS = Ints.asList(
             v1_20_0_23, v1_20_0, v1_20_10_21, v1_20_10, v1_20_30_24, v1_20_30, v1_20_40, v1_20_50, v1_20_60, v1_20_70, v1_20_80,
             v1_21_0, v1_21_2, v1_21_20, v1_21_30, v1_21_40, v1_21_50_26, v1_21_50, v1_21_60, v1_21_70_24, v1_21_70, v1_21_80, v1_21_90,
             v1_21_93, v1_21_100, v1_21_110_26, v1_21_111, v1_21_120, v1_21_124, v1_21_130, v1_26_0, v1_26_10, v1_26_20_26, v1_26_20,
-            v1_26_30, v1_26_40, v1_26_44, v1_26_45, v1_26_50, v1_26_60
+            v1_26_30, v1_26_40, v1_26_44, v1_26_45, v1_26_50, v1_26_60, v1_26_70
     );
 
     String MINECRAFT_VERSION_NETWORK = Utils.getVersionByProtocol(CURRENT_PROTOCOL);
@@ -317,6 +318,8 @@ public interface ProtocolInfo {
      * @since v924
      */
     int CLIENTBOUND_DATA_DRIVEN_UI_SHOW_SCREEN_PACKET = 333;
+    int CLIENTBOUND_DATA_STORE_PACKET = 330;
+    int SERVERBOUND_DATA_STORE_PACKET = 332;
     /**
      * @since v924
      */
@@ -425,6 +428,14 @@ public interface ProtocolInfo {
      * @since v2225
      */
     int SERVERBOUND_REGISTER_AUDIO_CONTENT_PACKET = 360;
+
+    int CHAT_PACKET = 361;
+    int SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK_PACKET = 362;
+    int CLIENTBOUND_ONLINE_MUSIC_PLAYBACK_RESPONSE_PACKET = 363;
+    int PLAYER_TOGGLE_ARMOR_VISIBILITY_REQUEST_PACKET = 364;
+    int CLIENTBOUND_MUSIC_PLAYBACK_FAILURE_PACKET = 365;
+    int VIRTUAL_CONTAINER_OPEN_PACKET = 366;
+    int VIRTUAL_CONTAINER_CLOSE_PACKET = 367;
 
     static int toNewProtocolID(byte oldProtocolID) {
         return oldProtocolID & 0xff;

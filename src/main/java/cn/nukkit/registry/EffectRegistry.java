@@ -47,6 +47,7 @@ public class EffectRegistry implements IRegistry<EffectType, Effect, Class<? ext
         register(EffectType.BAD_OMEN, EffectBadOmen.class);
         register(EffectType.VILLAGE_HERO, EffectVillageHero.class);
         register(EffectType.DARKNESS, EffectDarkness.class);
+        register(EffectType.FREEZING, EffectFreezing.class);
     }
 
     @Override

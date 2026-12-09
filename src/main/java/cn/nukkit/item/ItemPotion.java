@@ -123,9 +123,16 @@ public class ItemPotion extends Item {
 
     @Override
     public boolean isSupportedOn(int protocolId) {
-        if(protocolId < ProtocolInfo.v1_21_0) {
-            if(getDamage() > 40) return false;
+        return isPotionMetaSupported(this.getDamage(), protocolId);
+    }
+
+    static boolean isPotionMetaSupported(int meta, int protocol) {
+        if (meta <= PotionType.SLOWNESS_STRONG.id()) {
+            return true;
         }
-        return true;
+        if (meta <= PotionType.INFESTED.id()) {
+            return protocol >= ProtocolInfo.v1_21_0;
+        }
+        return meta <= PotionType.FREEZING_LONG.id() && protocol >= ProtocolInfo.v1_26_70;
     }
 }

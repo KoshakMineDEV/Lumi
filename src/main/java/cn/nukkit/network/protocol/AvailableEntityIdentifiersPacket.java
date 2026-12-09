@@ -14,10 +14,12 @@ public class AvailableEntityIdentifiersPacket extends DataPacket {
 
     public static final byte[] TAG; //582
     public static final byte[] TAG_898;
+    public static final byte[] TAG_2259;
 
     static {
         TAG = loadEntityIdentifiers(582);
         TAG_898 = loadEntityIdentifiers(898);
+        TAG_2259 = loadEntityIdentifiers(ProtocolInfo.v1_26_70);
     }
 
     private static byte[] loadEntityIdentifiers(int protocol) {
