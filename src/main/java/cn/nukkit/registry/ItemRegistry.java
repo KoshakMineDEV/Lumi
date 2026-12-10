@@ -204,6 +204,7 @@ public class ItemRegistry implements ItemNamespaceId, IRegistry<String, Item, Su
         register(RED_HARNESS, ItemRedHarness::new);
         register(BLACK_HARNESS, ItemBlackHarness::new);
         register(MUSIC_DISC_BOUNCE, ItemRecordBounce::new);
+        register(MUSIC_DISC_FLURRY, ItemRecordFlurry::new);
     }
 
     @Override

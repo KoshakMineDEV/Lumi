@@ -83,7 +83,7 @@ public final class BlockTypes {
 
     public static final BlockType ANVIL = register("minecraft:anvil", 145);
 
-    public static final BlockType APPLE = register("minecraft:apple", 882);
+    public static final BlockType APPLE = register("minecraft:apple", 887);
 
     public static final BlockType ARMOR_STAND = register("minecraft:armor_stand", 562);
 
@@ -149,7 +149,7 @@ public final class BlockTypes {
 
     public static final BlockType BANNER = register("minecraft:banner", 577);
 
-    public static final BlockType BANNER_PATTERN = register("minecraft:banner_pattern", 849);
+    public static final BlockType BANNER_PATTERN = register("minecraft:banner_pattern", 851);
 
     public static final BlockType BARREL = register("minecraft:barrel", -203);
 
@@ -305,7 +305,7 @@ public final class BlockTypes {
 
     public static final BlockType BLUE_WOOL_STAIRS = register("minecraft:blue_wool_stairs", -1151);
 
-    public static final BlockType BOAT = register("minecraft:boat", 845);
+    public static final BlockType BOAT = register("minecraft:boat", 847);
 
     public static final BlockType BONE_BLOCK = register("minecraft:bone_block", 216);
 
@@ -338,6 +338,8 @@ public final class BlockTypes {
     public static final BlockType BRICK_STAIRS = register("minecraft:brick_stairs", 108);
 
     public static final BlockType BRICK_WALL = register("minecraft:brick_wall", -976);
+
+    public static final BlockType BRITTLE_ICE = register("minecraft:brittle_ice", -1249);
 
     public static final BlockType BROWN_CANDLE = register("minecraft:brown_candle", -425);
 
@@ -399,13 +401,23 @@ public final class BlockTypes {
 
     public static final BlockType CALCITE = register("minecraft:calcite", -326);
 
+    public static final BlockType CALCITE_DOUBLE_SLAB = register("minecraft:calcite_double_slab", -1268);
+
+    public static final BlockType CALCITE_PILLAR = register("minecraft:calcite_pillar", -1270);
+
+    public static final BlockType CALCITE_SLAB = register("minecraft:calcite_slab", -1267);
+
+    public static final BlockType CALCITE_STAIRS = register("minecraft:calcite_stairs", -1266);
+
+    public static final BlockType CALCITE_WALL = register("minecraft:calcite_wall", -1269);
+
     public static final BlockType CALIBRATED_SCULK_SENSOR = register("minecraft:calibrated_sculk_sensor", -580);
 
     public static final BlockType CANDLE = register("minecraft:candle", -412);
 
     public static final BlockType CANDLE_CAKE = register("minecraft:candle_cake", -429);
 
-    public static final BlockType CARPET = register("minecraft:carpet", 792);
+    public static final BlockType CARPET = register("minecraft:carpet", 793);
 
     public static final BlockType CARROT = register("minecraft:carrot", 279);
 
@@ -437,7 +449,7 @@ public final class BlockTypes {
 
     public static final BlockType CHEMICAL_HEAT = register("minecraft:chemical_heat", 192);
 
-    public static final BlockType CHEMISTRY_TABLE = register("minecraft:chemistry_table", 838);
+    public static final BlockType CHEMISTRY_TABLE = register("minecraft:chemistry_table", 840);
 
     public static final BlockType CHERRY_BUTTON = register("minecraft:cherry_button", -530);
 
@@ -499,6 +511,8 @@ public final class BlockTypes {
 
     public static final BlockType CHISELED_NETHER_BRICKS = register("minecraft:chiseled_nether_bricks", -302);
 
+    public static final BlockType CHISELED_PACKED_ICE = register("minecraft:chiseled_packed_ice", -1258);
+
     public static final BlockType CHISELED_POLISHED_BLACKSTONE = register("minecraft:chiseled_polished_blackstone", -279);
 
     public static final BlockType CHISELED_QUARTZ_BLOCK = register("minecraft:chiseled_quartz_block", -953);
@@ -508,6 +522,8 @@ public final class BlockTypes {
     public static final BlockType CHISELED_RESIN_BRICKS = register("minecraft:chiseled_resin_bricks", -1020);
 
     public static final BlockType CHISELED_SANDSTONE = register("minecraft:chiseled_sandstone", -944);
+
+    public static final BlockType CHISELED_SOULSHALE = register("minecraft:chiseled_soulshale", -1281);
 
     public static final BlockType CHISELED_STONE_BRICKS = register("minecraft:chiseled_stone_bricks", -870);
 
@@ -583,7 +599,7 @@ public final class BlockTypes {
 
     public static final BlockType COLORED_TORCH_BLUE = register("minecraft:colored_torch_blue", 204);
 
-    public static final BlockType COLORED_TORCH_BP = register("minecraft:colored_torch_bp", 843);
+    public static final BlockType COLORED_TORCH_BP = register("minecraft:colored_torch_bp", 845);
 
     public static final BlockType COLORED_TORCH_GREEN = register("minecraft:colored_torch_green", -963);
 
@@ -591,7 +607,7 @@ public final class BlockTypes {
 
     public static final BlockType COLORED_TORCH_RED = register("minecraft:colored_torch_red", 202);
 
-    public static final BlockType COLORED_TORCH_RG = register("minecraft:colored_torch_rg", 842);
+    public static final BlockType COLORED_TORCH_RG = register("minecraft:colored_torch_rg", 844);
 
     public static final BlockType COMMAND_BLOCK = register("minecraft:command_block", 137);
 
@@ -607,9 +623,9 @@ public final class BlockTypes {
 
     public static final BlockType COMPOUND_CREATOR = register("minecraft:compound_creator", 238);
 
-    public static final BlockType CONCRETE = register("minecraft:concrete", 826);
+    public static final BlockType CONCRETE = register("minecraft:concrete", 827);
 
-    public static final BlockType CONCRETE_POWDER = register("minecraft:concrete_powder", 827);
+    public static final BlockType CONCRETE_POWDER = register("minecraft:concrete_powder", 828);
 
     public static final BlockType CONDUIT = register("minecraft:conduit", -157);
 
@@ -655,13 +671,13 @@ public final class BlockTypes {
 
     public static final BlockType COPPER_TRAPDOOR = register("minecraft:copper_trapdoor", -792);
 
-    public static final BlockType CORAL = register("minecraft:coral", 820);
+    public static final BlockType CORAL = register("minecraft:coral", 821);
 
-    public static final BlockType CORAL_BLOCK = register("minecraft:coral_block", 796);
+    public static final BlockType CORAL_BLOCK = register("minecraft:coral_block", 797);
 
-    public static final BlockType CORAL_FAN = register("minecraft:coral_fan", 805);
+    public static final BlockType CORAL_FAN = register("minecraft:coral_fan", 806);
 
-    public static final BlockType CORAL_FAN_DEAD = register("minecraft:coral_fan_dead", 806);
+    public static final BlockType CORAL_FAN_DEAD = register("minecraft:coral_fan_dead", 807);
 
     public static final BlockType CORNFLOWER = register("minecraft:cornflower", -838);
 
@@ -975,7 +991,7 @@ public final class BlockTypes {
 
     public static final BlockType DOUBLE_CUT_COPPER_SLAB = register("minecraft:double_cut_copper_slab", -368);
 
-    public static final BlockType DOUBLE_PLANT = register("minecraft:double_plant", 814);
+    public static final BlockType DOUBLE_PLANT = register("minecraft:double_plant", 815);
 
     public static final BlockType DRAGON_BREATH = register("minecraft:dragon_breath", 570);
 
@@ -1257,7 +1273,7 @@ public final class BlockTypes {
 
     public static final BlockType END_BRICKS = register("minecraft:end_bricks", 206);
 
-    public static final BlockType END_CRYSTAL = register("minecraft:end_crystal", 851);
+    public static final BlockType END_CRYSTAL = register("minecraft:end_crystal", 853);
 
     public static final BlockType END_GATEWAY = register("minecraft:end_gateway", 209);
 
@@ -1375,7 +1391,7 @@ public final class BlockTypes {
 
     public static final BlockType GLISTERING_MELON_SLICE = register("minecraft:glistering_melon_slice", 438);
 
-    public static final BlockType GLOW_BERRIES = register("minecraft:glow_berries", 883);
+    public static final BlockType GLOW_BERRIES = register("minecraft:glow_berries", 888);
 
     public static final BlockType GLOW_LICHEN = register("minecraft:glow_lichen", -411);
 
@@ -1571,9 +1587,9 @@ public final class BlockTypes {
 
     public static final BlockType HARD_RED_STAINED_GLASS_PANE = register("minecraft:hard_red_stained_glass_pane", -671);
 
-    public static final BlockType HARD_STAINED_GLASS = register("minecraft:hard_stained_glass", 840);
+    public static final BlockType HARD_STAINED_GLASS = register("minecraft:hard_stained_glass", 842);
 
-    public static final BlockType HARD_STAINED_GLASS_PANE = register("minecraft:hard_stained_glass_pane", 841);
+    public static final BlockType HARD_STAINED_GLASS_PANE = register("minecraft:hard_stained_glass_pane", 843);
 
     public static final BlockType HARD_WHITE_STAINED_GLASS = register("minecraft:hard_white_stained_glass", 254);
 
@@ -1614,6 +1630,10 @@ public final class BlockTypes {
     public static final BlockType ICE = register("minecraft:ice", 79);
 
     public static final BlockType ICE_BOMB = register("minecraft:ice_bomb", 611);
+
+    public static final BlockType ICE_CRYSTAL = register("minecraft:ice_crystal", 855);
+
+    public static final BlockType ICICLE = register("minecraft:icicle", 856);
 
     public static final BlockType INFESTED_CHISELED_STONE_BRICKS = register("minecraft:infested_chiseled_stone_bricks", -862);
 
@@ -1781,15 +1801,15 @@ public final class BlockTypes {
 
     public static final BlockType LEATHER_LEGGINGS = register("minecraft:leather_leggings", 340);
 
-    public static final BlockType LEAVES = register("minecraft:leaves", 808);
+    public static final BlockType LEAVES = register("minecraft:leaves", 809);
 
-    public static final BlockType LEAVES2 = register("minecraft:leaves2", 809);
+    public static final BlockType LEAVES2 = register("minecraft:leaves2", 810);
 
     public static final BlockType LECTERN = register("minecraft:lectern", -194);
 
     public static final BlockType LEVER = register("minecraft:lever", 69);
 
-    public static final BlockType LIGHT_BLOCK = register("minecraft:light_block", 844);
+    public static final BlockType LIGHT_BLOCK = register("minecraft:light_block", 846);
 
     public static final BlockType LIGHT_BLOCK_0 = register("minecraft:light_block_0", -215);
 
@@ -2051,7 +2071,7 @@ public final class BlockTypes {
 
     public static final BlockType MOB_SPAWNER = register("minecraft:mob_spawner", 52);
 
-    public static final BlockType MONSTER_EGG = register("minecraft:monster_egg", 824);
+    public static final BlockType MONSTER_EGG = register("minecraft:monster_egg", 825);
 
     public static final BlockType MOSS_BLOCK = register("minecraft:moss_block", -320);
 
@@ -2303,6 +2323,16 @@ public final class BlockTypes {
 
     public static final BlockType PACKED_ICE = register("minecraft:packed_ice", 174);
 
+    public static final BlockType PACKED_ICE_BRICK_DOUBLE_SLAB = register("minecraft:packed_ice_brick_double_slab", -1260);
+
+    public static final BlockType PACKED_ICE_BRICK_SLAB = register("minecraft:packed_ice_brick_slab", -1256);
+
+    public static final BlockType PACKED_ICE_BRICK_STAIRS = register("minecraft:packed_ice_brick_stairs", -1257);
+
+    public static final BlockType PACKED_ICE_BRICK_WALL = register("minecraft:packed_ice_brick_wall", -1259);
+
+    public static final BlockType PACKED_ICE_BRICKS = register("minecraft:packed_ice_bricks", -1250);
+
     public static final BlockType PACKED_MUD = register("minecraft:packed_mud", -477);
 
     public static final BlockType PAINTING = register("minecraft:painting", 360);
@@ -2411,7 +2441,7 @@ public final class BlockTypes {
 
     public static final BlockType PITCHER_PLANT = register("minecraft:pitcher_plant", -612);
 
-    public static final BlockType PLANKS = register("minecraft:planks", 816);
+    public static final BlockType PLANKS = register("minecraft:planks", 817);
 
     public static final BlockType PLAYER_HEAD = register("minecraft:player_head", -967);
 
@@ -2454,6 +2484,26 @@ public final class BlockTypes {
     public static final BlockType POLISHED_BLACKSTONE_STAIRS = register("minecraft:polished_blackstone_stairs", -292);
 
     public static final BlockType POLISHED_BLACKSTONE_WALL = register("minecraft:polished_blackstone_wall", -297);
+
+    public static final BlockType POLISHED_CALCITE = register("minecraft:polished_calcite", -1275);
+
+    public static final BlockType POLISHED_CALCITE_BRICK_DOUBLE_SLAB = register("minecraft:polished_calcite_brick_double_slab", -1278);
+
+    public static final BlockType POLISHED_CALCITE_BRICK_SLAB = register("minecraft:polished_calcite_brick_slab", -1277);
+
+    public static final BlockType POLISHED_CALCITE_BRICK_STAIRS = register("minecraft:polished_calcite_brick_stairs", -1276);
+
+    public static final BlockType POLISHED_CALCITE_BRICK_WALL = register("minecraft:polished_calcite_brick_wall", -1279);
+
+    public static final BlockType POLISHED_CALCITE_BRICKS = register("minecraft:polished_calcite_bricks", -1280);
+
+    public static final BlockType POLISHED_CALCITE_DOUBLE_SLAB = register("minecraft:polished_calcite_double_slab", -1273);
+
+    public static final BlockType POLISHED_CALCITE_SLAB = register("minecraft:polished_calcite_slab", -1272);
+
+    public static final BlockType POLISHED_CALCITE_STAIRS = register("minecraft:polished_calcite_stairs", -1271);
+
+    public static final BlockType POLISHED_CALCITE_WALL = register("minecraft:polished_calcite_wall", -1274);
 
     public static final BlockType POLISHED_CINNABAR = register("minecraft:polished_cinnabar", -1114);
 
@@ -2703,7 +2753,7 @@ public final class BlockTypes {
 
     public static final BlockType RED_CONCRETE_STAIRS = register("minecraft:red_concrete_stairs", -1199);
 
-    public static final BlockType RED_FLOWER = register("minecraft:red_flower", 813);
+    public static final BlockType RED_FLOWER = register("minecraft:red_flower", 814);
 
     public static final BlockType RED_GLAZED_TERRACOTTA = register("minecraft:red_glazed_terracotta", 234);
 
@@ -2735,7 +2785,7 @@ public final class BlockTypes {
 
     public static final BlockType RED_SANDSTONE_WALL = register("minecraft:red_sandstone_wall", -982);
 
-    public static final BlockType RED_SHRUB = register("minecraft:red_shrub", 852);
+    public static final BlockType RED_SHRUB = register("minecraft:red_shrub", 857);
 
     public static final BlockType RED_SHULKER_BOX = register("minecraft:red_shulker_box", -626);
 
@@ -2811,7 +2861,7 @@ public final class BlockTypes {
 
     public static final BlockType SANDSTONE_WALL = register("minecraft:sandstone_wall", -975);
 
-    public static final BlockType SAPLING = register("minecraft:sapling", 807);
+    public static final BlockType SAPLING = register("minecraft:sapling", 808);
 
     public static final BlockType SCAFFOLDING = register("minecraft:scaffolding", -165);
 
@@ -2833,7 +2883,7 @@ public final class BlockTypes {
 
     public static final BlockType SHEARS = register("minecraft:shears", 424);
 
-    public static final BlockType SHELF_MUSHROOM = register("minecraft:shelf_mushroom", 853);
+    public static final BlockType SHELF_MUSHROOM = register("minecraft:shelf_mushroom", 858);
 
     public static final BlockType SHIELD = register("minecraft:shield", 358);
 
@@ -2843,7 +2893,7 @@ public final class BlockTypes {
 
     public static final BlockType SHROOMLIGHT = register("minecraft:shroomlight", -230);
 
-    public static final BlockType SHULKER_BOX = register("minecraft:shulker_box", 830);
+    public static final BlockType SHULKER_BOX = register("minecraft:shulker_box", 831);
 
     public static final BlockType SHULKER_SHELL = register("minecraft:shulker_shell", 576);
 
@@ -2901,6 +2951,16 @@ public final class BlockTypes {
 
     public static final BlockType SNOW = register("minecraft:snow", 80);
 
+    public static final BlockType SNOW_BRICK_DOUBLE_SLAB = register("minecraft:snow_brick_double_slab", -1264);
+
+    public static final BlockType SNOW_BRICK_SLAB = register("minecraft:snow_brick_slab", -1263);
+
+    public static final BlockType SNOW_BRICK_STAIRS = register("minecraft:snow_brick_stairs", -1262);
+
+    public static final BlockType SNOW_BRICK_WALL = register("minecraft:snow_brick_wall", -1265);
+
+    public static final BlockType SNOW_BRICKS = register("minecraft:snow_bricks", -1261);
+
     public static final BlockType SNOW_LAYER = register("minecraft:snow_layer", 78);
 
     public static final BlockType SNOWBALL = register("minecraft:snowball", 377);
@@ -2917,7 +2977,7 @@ public final class BlockTypes {
 
     public static final BlockType SPARKLER = register("minecraft:sparkler", 616);
 
-    public static final BlockType SPAWN_EGG = register("minecraft:spawn_egg", 850);
+    public static final BlockType SPAWN_EGG = register("minecraft:spawn_egg", 852);
 
     public static final BlockType SPIDER_EYE = register("minecraft:spider_eye", 278);
 
@@ -2969,7 +3029,7 @@ public final class BlockTypes {
 
     public static final BlockType SPYGLASS = register("minecraft:spyglass", 640);
 
-    public static final BlockType STAINED_GLASS = register("minecraft:stained_glass", 828);
+    public static final BlockType STAINED_GLASS = register("minecraft:stained_glass", 829);
 
     public static final BlockType STAINED_HARDENED_CLAY = register("minecraft:stained_hardened_clay", 720);
 
@@ -3011,7 +3071,7 @@ public final class BlockTypes {
 
     public static final BlockType STONE_SWORD = register("minecraft:stone_sword", 314);
 
-    public static final BlockType STONEBRICK = register("minecraft:stonebrick", 795);
+    public static final BlockType STONEBRICK = register("minecraft:stonebrick", 796);
 
     public static final BlockType STONECUTTER = register("minecraft:stonecutter", 245);
 
@@ -3113,7 +3173,7 @@ public final class BlockTypes {
 
     public static final BlockType TALL_GRASS = register("minecraft:tall_grass", -864);
 
-    public static final BlockType TALLGRASS = register("minecraft:tallgrass", 821);
+    public static final BlockType TALLGRASS = register("minecraft:tallgrass", 822);
 
     public static final BlockType TARGET = register("minecraft:target", -239);
 
@@ -3479,7 +3539,7 @@ public final class BlockTypes {
 
     public static final BlockType WOODEN_SWORD = register("minecraft:wooden_sword", 310);
 
-    public static final BlockType WOOL = register("minecraft:wool", 791);
+    public static final BlockType WOOL = register("minecraft:wool", 792);
 
     public static final BlockType WRITABLE_BOOK = register("minecraft:writable_book", 521);
 

@@ -42,7 +42,7 @@ public class BlockScaffolding extends BlockFallable {
     }
 
     public void setStability(int stability) {
-        this.setDamage(stability & 0x7 | (this.getDamage() & 0x8));
+        this.setDamage((this.getDamage() & ~0x7) | (stability & 0x7));
     }
 
     public boolean getStabilityCheck() {
@@ -53,7 +53,7 @@ public class BlockScaffolding extends BlockFallable {
         if (check) {
             this.setDamage(this.getDamage() | 0x8);
         } else {
-            this.setDamage(this.getDamage() & 0x7);
+            this.setDamage(this.getDamage() & ~0x8);
         }
     }
 

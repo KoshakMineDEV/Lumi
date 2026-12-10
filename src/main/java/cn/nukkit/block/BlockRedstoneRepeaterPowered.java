@@ -46,7 +46,7 @@ public class BlockRedstoneRepeaterPowered extends BlockRedstoneDiode {
 
     @Override
     protected int getDelay() {
-        return (1 + (getDamage() >> 2)) << 1;
+        return (1 + ((this.getDamage() & 0xc) >> 2)) << 1;
     }
 
     @Override
@@ -66,8 +66,8 @@ public class BlockRedstoneRepeaterPowered extends BlockRedstoneDiode {
 
     @Override
     public boolean onActivate(Item item, Player player) {
-        this.setDamage(this.getDamage() + 4);
-        if (this.getDamage() > 15) this.setDamage(this.getDamage() % 4);
+        int meta = this.getDamage();
+        this.setDamage((meta & ~0xc) | ((meta + 4) & 0xc));
 
         this.level.setBlock(this, this, true, true);
         return true;

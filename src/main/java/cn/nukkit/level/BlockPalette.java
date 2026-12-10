@@ -6,6 +6,7 @@ import cn.nukkit.block.BlockID;
 import cn.nukkit.nbt.NBTIO;
 import cn.nukkit.nbt.tag.CompoundTag;
 import cn.nukkit.nbt.tag.ListTag;
+import cn.nukkit.network.protocol.ProtocolInfo;
 import cn.nukkit.utils.Hash;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import it.unimi.dsi.fastutil.ints.Int2IntMaps;
@@ -225,6 +226,11 @@ public class BlockPalette {
     public int getHashId(int id, int meta) {
         int legacyId = id << Block.DATA_BITS | meta;
         int hashId = legacyToHashId.get(legacyId);
+        if (hashId == -1 && this.protocol < ProtocolInfo.v1_26_70
+                && (id == BlockID.SCAFFOLDING || id == BlockID.POWERED_REPEATER || id == BlockID.UNPOWERED_REPEATER)) {
+            // Older clients lack scaffolding's bottom and the repeater's locked bit.
+            hashId = legacyToHashId.get(legacyId & ~0x10);
+        }
         if (hashId == -1) {
             hashId = legacyToHashId.get(id << Block.DATA_BITS);
             if (hashId == -1) {

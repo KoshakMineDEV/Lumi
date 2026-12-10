@@ -130,6 +130,11 @@ public class RuntimeItemMapping {
                 }
             }
 
+            // These item definitions existed as experiments before their server block states were supported.
+            if (protocolId < ProtocolInfo.v1_26_70
+                    && (legacyId == 255 - Block.ICE_CRYSTAL || legacyId == 255 - Block.ICICLE)) {
+                continue;
+            }
             this.registerItem(identifier, runtimeId, legacyId, damage, hasDamage);
         }
 

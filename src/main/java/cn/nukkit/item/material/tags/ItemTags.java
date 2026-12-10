@@ -74,6 +74,8 @@ public final class ItemTags {
 
     public static final ItemTag IS_PICKAXE = register("minecraft:is_pickaxe", new LazyItemTag("minecraft:is_pickaxe"));
 
+    public static final ItemTag IS_PICKAXE_ITEM_DESTRUCTIBLE = register("minecraft:is_pickaxe_item_destructible", new LazyItemTag("minecraft:is_pickaxe_item_destructible"));
+
     public static final ItemTag IS_SHEARS = register("minecraft:is_shears", new LazyItemTag("minecraft:is_shears"));
 
     public static final ItemTag IS_SHOVEL = register("minecraft:is_shovel", new LazyItemTag("minecraft:is_shovel"));
@@ -125,6 +127,8 @@ public final class ItemTags {
     public static final ItemTag STONE_TOOL_MATERIALS = register("minecraft:stone_tool_materials", new LazyItemTag("minecraft:stone_tool_materials"));
 
     public static final ItemTag SULFUR_CUBE_ARCHETYPE_BOUNCY = register("minecraft:sulfur_cube_archetype_bouncy", new LazyItemTag("minecraft:sulfur_cube_archetype_bouncy"));
+
+    public static final ItemTag SULFUR_CUBE_ARCHETYPE_COLD = register("minecraft:sulfur_cube_archetype_cold", new LazyItemTag("minecraft:sulfur_cube_archetype_cold"));
 
     public static final ItemTag SULFUR_CUBE_ARCHETYPE_EXPLOSIVE = register("minecraft:sulfur_cube_archetype_explosive", new LazyItemTag("minecraft:sulfur_cube_archetype_explosive"));
 

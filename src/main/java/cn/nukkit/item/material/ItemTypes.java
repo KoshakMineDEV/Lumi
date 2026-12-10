@@ -90,7 +90,7 @@ public final class ItemTypes {
 
     public static final ItemType ANVIL = register("minecraft:anvil", 145);
 
-    public static final ItemType APPLE = register("minecraft:apple", 882);
+    public static final ItemType APPLE = register("minecraft:apple", 887);
 
     public static final ItemType ARCHER_POTTERY_SHERD = register("minecraft:archer_pottery_sherd", 673);
 
@@ -170,7 +170,7 @@ public final class ItemTypes {
 
     public static final ItemType BANNER = register("minecraft:banner", 577);
 
-    public static final ItemType BANNER_PATTERN = register("minecraft:banner_pattern", 849);
+    public static final ItemType BANNER_PATTERN = register("minecraft:banner_pattern", 851);
 
     public static final ItemType BARREL = register("minecraft:barrel", -203);
 
@@ -246,7 +246,7 @@ public final class ItemTypes {
 
     public static final ItemType BIRCH_WOOD = register("minecraft:birch_wood", -815);
 
-    public static final ItemType BLACK_BUNDLE = register("minecraft:black_bundle", 861);
+    public static final ItemType BLACK_BUNDLE = register("minecraft:black_bundle", 866);
 
     public static final ItemType BLACK_CANDLE = register("minecraft:black_candle", -428);
 
@@ -310,7 +310,7 @@ public final class ItemTypes {
 
     public static final ItemType BLEACH = register("minecraft:bleach", 612);
 
-    public static final ItemType BLUE_BUNDLE = register("minecraft:blue_bundle", 862);
+    public static final ItemType BLUE_BUNDLE = register("minecraft:blue_bundle", 867);
 
     public static final ItemType BLUE_CANDLE = register("minecraft:blue_candle", -424);
 
@@ -360,7 +360,7 @@ public final class ItemTypes {
 
     public static final ItemType BOARD = register("minecraft:board", 606);
 
-    public static final ItemType BOAT = register("minecraft:boat", 845);
+    public static final ItemType BOAT = register("minecraft:boat", 847);
 
     public static final ItemType BOGGED_SPAWN_EGG = register("minecraft:bogged_spawn_egg", 467);
 
@@ -394,7 +394,7 @@ public final class ItemTypes {
 
     public static final ItemType BREAD = register("minecraft:bread", 261);
 
-    public static final ItemType BREEZE_ROD = register("minecraft:breeze_rod", 878);
+    public static final ItemType BREEZE_ROD = register("minecraft:breeze_rod", 883);
 
     public static final ItemType BREEZE_SPAWN_EGG = register("minecraft:breeze_spawn_egg", 506);
 
@@ -414,7 +414,9 @@ public final class ItemTypes {
 
     public static final ItemType BRICK_WALL = register("minecraft:brick_wall", -976);
 
-    public static final ItemType BROWN_BUNDLE = register("minecraft:brown_bundle", 863);
+    public static final ItemType BRITTLE_ICE = register("minecraft:brittle_ice", -1249);
+
+    public static final ItemType BROWN_BUNDLE = register("minecraft:brown_bundle", 868);
 
     public static final ItemType BROWN_CANDLE = register("minecraft:brown_candle", -425);
 
@@ -478,7 +480,7 @@ public final class ItemTypes {
 
     public static final ItemType BUDDING_AMETHYST = register("minecraft:budding_amethyst", -328);
 
-    public static final ItemType BUNDLE = register("minecraft:bundle", 864);
+    public static final ItemType BUNDLE = register("minecraft:bundle", 869);
 
     public static final ItemType BURN_POTTERY_SHERD = register("minecraft:burn_pottery_sherd", 677);
 
@@ -491,6 +493,16 @@ public final class ItemTypes {
     public static final ItemType CAKE = register("minecraft:cake", 420);
 
     public static final ItemType CALCITE = register("minecraft:calcite", -326);
+
+    public static final ItemType CALCITE_DOUBLE_SLAB = register("minecraft:calcite_double_slab", -1268);
+
+    public static final ItemType CALCITE_PILLAR = register("minecraft:calcite_pillar", -1270);
+
+    public static final ItemType CALCITE_SLAB = register("minecraft:calcite_slab", -1267);
+
+    public static final ItemType CALCITE_STAIRS = register("minecraft:calcite_stairs", -1266);
+
+    public static final ItemType CALCITE_WALL = register("minecraft:calcite_wall", -1269);
 
     public static final ItemType CALIBRATED_SCULK_SENSOR = register("minecraft:calibrated_sculk_sensor", -580);
 
@@ -506,7 +518,7 @@ public final class ItemTypes {
 
     public static final ItemType CANDLE_CAKE = register("minecraft:candle_cake", -429);
 
-    public static final ItemType CARPET = register("minecraft:carpet", 792);
+    public static final ItemType CARPET = register("minecraft:carpet", 793);
 
     public static final ItemType CARROT = register("minecraft:carrot", 279);
 
@@ -546,7 +558,7 @@ public final class ItemTypes {
 
     public static final ItemType CHEMICAL_HEAT = register("minecraft:chemical_heat", 192);
 
-    public static final ItemType CHEMISTRY_TABLE = register("minecraft:chemistry_table", 838);
+    public static final ItemType CHEMISTRY_TABLE = register("minecraft:chemistry_table", 840);
 
     public static final ItemType CHERRY_BOAT = register("minecraft:cherry_boat", 664);
 
@@ -612,6 +624,8 @@ public final class ItemTypes {
 
     public static final ItemType CHISELED_NETHER_BRICKS = register("minecraft:chiseled_nether_bricks", -302);
 
+    public static final ItemType CHISELED_PACKED_ICE = register("minecraft:chiseled_packed_ice", -1258);
+
     public static final ItemType CHISELED_POLISHED_BLACKSTONE = register("minecraft:chiseled_polished_blackstone", -279);
 
     public static final ItemType CHISELED_QUARTZ_BLOCK = register("minecraft:chiseled_quartz_block", -953);
@@ -621,6 +635,8 @@ public final class ItemTypes {
     public static final ItemType CHISELED_RESIN_BRICKS = register("minecraft:chiseled_resin_bricks", -1020);
 
     public static final ItemType CHISELED_SANDSTONE = register("minecraft:chiseled_sandstone", -944);
+
+    public static final ItemType CHISELED_SOULSHALE = register("minecraft:chiseled_soulshale", -1281);
 
     public static final ItemType CHISELED_STONE_BRICKS = register("minecraft:chiseled_stone_bricks", -870);
 
@@ -706,7 +722,7 @@ public final class ItemTypes {
 
     public static final ItemType COLORED_TORCH_BLUE = register("minecraft:colored_torch_blue", 204);
 
-    public static final ItemType COLORED_TORCH_BP = register("minecraft:colored_torch_bp", 843);
+    public static final ItemType COLORED_TORCH_BP = register("minecraft:colored_torch_bp", 845);
 
     public static final ItemType COLORED_TORCH_GREEN = register("minecraft:colored_torch_green", -963);
 
@@ -714,7 +730,7 @@ public final class ItemTypes {
 
     public static final ItemType COLORED_TORCH_RED = register("minecraft:colored_torch_red", 202);
 
-    public static final ItemType COLORED_TORCH_RG = register("minecraft:colored_torch_rg", 842);
+    public static final ItemType COLORED_TORCH_RG = register("minecraft:colored_torch_rg", 844);
 
     public static final ItemType COMMAND_BLOCK = register("minecraft:command_block", 137);
 
@@ -730,9 +746,9 @@ public final class ItemTypes {
 
     public static final ItemType COMPOUND_CREATOR = register("minecraft:compound_creator", 238);
 
-    public static final ItemType CONCRETE = register("minecraft:concrete", 826);
+    public static final ItemType CONCRETE = register("minecraft:concrete", 827);
 
-    public static final ItemType CONCRETE_POWDER = register("minecraft:concrete_powder", 827);
+    public static final ItemType CONCRETE_POWDER = register("minecraft:concrete_powder", 828);
 
     public static final ItemType CONDUIT = register("minecraft:conduit", -157);
 
@@ -798,7 +814,7 @@ public final class ItemTypes {
 
     public static final ItemType COPPER_SHOVEL = register("minecraft:copper_shovel", 750);
 
-    public static final ItemType COPPER_SPEAR = register("minecraft:copper_spear", 854);
+    public static final ItemType COPPER_SPEAR = register("minecraft:copper_spear", 859);
 
     public static final ItemType COPPER_SWORD = register("minecraft:copper_sword", 749);
 
@@ -806,13 +822,13 @@ public final class ItemTypes {
 
     public static final ItemType COPPER_TRAPDOOR = register("minecraft:copper_trapdoor", -792);
 
-    public static final ItemType CORAL = register("minecraft:coral", 820);
+    public static final ItemType CORAL = register("minecraft:coral", 821);
 
-    public static final ItemType CORAL_BLOCK = register("minecraft:coral_block", 796);
+    public static final ItemType CORAL_BLOCK = register("minecraft:coral_block", 797);
 
-    public static final ItemType CORAL_FAN = register("minecraft:coral_fan", 805);
+    public static final ItemType CORAL_FAN = register("minecraft:coral_fan", 806);
 
-    public static final ItemType CORAL_FAN_DEAD = register("minecraft:coral_fan_dead", 806);
+    public static final ItemType CORAL_FAN_DEAD = register("minecraft:coral_fan_dead", 807);
 
     public static final ItemType CORNFLOWER = register("minecraft:cornflower", -838);
 
@@ -904,7 +920,7 @@ public final class ItemTypes {
 
     public static final ItemType CUT_SANDSTONE_SLAB = register("minecraft:cut_sandstone_slab", -900);
 
-    public static final ItemType CYAN_BUNDLE = register("minecraft:cyan_bundle", 865);
+    public static final ItemType CYAN_BUNDLE = register("minecraft:cyan_bundle", 870);
 
     public static final ItemType CYAN_CANDLE = register("minecraft:cyan_candle", -422);
 
@@ -1124,7 +1140,7 @@ public final class ItemTypes {
 
     public static final ItemType DIAMOND_SHOVEL = register("minecraft:diamond_shovel", 319);
 
-    public static final ItemType DIAMOND_SPEAR = register("minecraft:diamond_spear", 855);
+    public static final ItemType DIAMOND_SPEAR = register("minecraft:diamond_spear", 860);
 
     public static final ItemType DIAMOND_SWORD = register("minecraft:diamond_sword", 318);
 
@@ -1152,15 +1168,15 @@ public final class ItemTypes {
 
     public static final ItemType DOUBLE_CUT_COPPER_SLAB = register("minecraft:double_cut_copper_slab", -368);
 
-    public static final ItemType DOUBLE_PLANT = register("minecraft:double_plant", 814);
+    public static final ItemType DOUBLE_PLANT = register("minecraft:double_plant", 815);
 
-    public static final ItemType DOUBLE_STONE_BLOCK_SLAB = register("minecraft:double_stone_block_slab", 801);
+    public static final ItemType DOUBLE_STONE_BLOCK_SLAB = register("minecraft:double_stone_block_slab", 802);
 
-    public static final ItemType DOUBLE_STONE_BLOCK_SLAB2 = register("minecraft:double_stone_block_slab2", 802);
+    public static final ItemType DOUBLE_STONE_BLOCK_SLAB2 = register("minecraft:double_stone_block_slab2", 803);
 
-    public static final ItemType DOUBLE_STONE_BLOCK_SLAB3 = register("minecraft:double_stone_block_slab3", 803);
+    public static final ItemType DOUBLE_STONE_BLOCK_SLAB3 = register("minecraft:double_stone_block_slab3", 804);
 
-    public static final ItemType DOUBLE_STONE_BLOCK_SLAB4 = register("minecraft:double_stone_block_slab4", 804);
+    public static final ItemType DOUBLE_STONE_BLOCK_SLAB4 = register("minecraft:double_stone_block_slab4", 805);
 
     public static final ItemType DRAGON_BREATH = register("minecraft:dragon_breath", 570);
 
@@ -1182,7 +1198,7 @@ public final class ItemTypes {
 
     public static final ItemType DUNE_ARMOR_TRIM_SMITHING_TEMPLATE = register("minecraft:dune_armor_trim_smithing_template", 698);
 
-    public static final ItemType DYE = register("minecraft:dye", 848);
+    public static final ItemType DYE = register("minecraft:dye", 850);
 
     public static final ItemType ECHO_SHARD = register("minecraft:echo_shard", 662);
 
@@ -1450,7 +1466,7 @@ public final class ItemTypes {
 
     public static final ItemType END_BRICKS = register("minecraft:end_bricks", 206);
 
-    public static final ItemType END_CRYSTAL = register("minecraft:end_crystal", 851);
+    public static final ItemType END_CRYSTAL = register("minecraft:end_crystal", 853);
 
     public static final ItemType END_GATEWAY = register("minecraft:end_gateway", 209);
 
@@ -1524,7 +1540,7 @@ public final class ItemTypes {
 
     public static final ItemType FEATHER = register("minecraft:feather", 330);
 
-    public static final ItemType FENCE = register("minecraft:fence", 794);
+    public static final ItemType FENCE = register("minecraft:fence", 795);
 
     public static final ItemType FENCE_GATE = register("minecraft:fence_gate", 107);
 
@@ -1588,6 +1604,8 @@ public final class ItemTypes {
 
     public static final ItemType FROG_SPAWN_EGG = register("minecraft:frog_spawn_egg", 643);
 
+    public static final ItemType FROSTBITE_SPAWN_EGG = register("minecraft:frostbite_spawn_egg", 791);
+
     public static final ItemType FROSTED_ICE = register("minecraft:frosted_ice", 207);
 
     public static final ItemType FURNACE = register("minecraft:furnace", 61);
@@ -1608,7 +1626,7 @@ public final class ItemTypes {
 
     public static final ItemType GLOBE_BANNER_PATTERN = register("minecraft:globe_banner_pattern", 598);
 
-    public static final ItemType GLOW_BERRIES = register("minecraft:glow_berries", 883);
+    public static final ItemType GLOW_BERRIES = register("minecraft:glow_berries", 888);
 
     public static final ItemType GLOW_FRAME = register("minecraft:glow_frame", 638);
 
@@ -1666,7 +1684,7 @@ public final class ItemTypes {
 
     public static final ItemType GOLDEN_SHOVEL = register("minecraft:golden_shovel", 326);
 
-    public static final ItemType GOLDEN_SPEAR = register("minecraft:golden_spear", 856);
+    public static final ItemType GOLDEN_SPEAR = register("minecraft:golden_spear", 861);
 
     public static final ItemType GOLDEN_SWORD = register("minecraft:golden_sword", 325);
 
@@ -1686,7 +1704,7 @@ public final class ItemTypes {
 
     public static final ItemType GRAVEL = register("minecraft:gravel", 13);
 
-    public static final ItemType GRAY_BUNDLE = register("minecraft:gray_bundle", 866);
+    public static final ItemType GRAY_BUNDLE = register("minecraft:gray_bundle", 871);
 
     public static final ItemType GRAY_CANDLE = register("minecraft:gray_candle", -420);
 
@@ -1728,7 +1746,7 @@ public final class ItemTypes {
 
     public static final ItemType GRAY_WOOL_STAIRS = register("minecraft:gray_wool_stairs", -1158);
 
-    public static final ItemType GREEN_BUNDLE = register("minecraft:green_bundle", 867);
+    public static final ItemType GREEN_BUNDLE = register("minecraft:green_bundle", 872);
 
     public static final ItemType GREEN_CANDLE = register("minecraft:green_candle", -426);
 
@@ -1844,9 +1862,9 @@ public final class ItemTypes {
 
     public static final ItemType HARD_RED_STAINED_GLASS_PANE = register("minecraft:hard_red_stained_glass_pane", -671);
 
-    public static final ItemType HARD_STAINED_GLASS = register("minecraft:hard_stained_glass", 840);
+    public static final ItemType HARD_STAINED_GLASS = register("minecraft:hard_stained_glass", 842);
 
-    public static final ItemType HARD_STAINED_GLASS_PANE = register("minecraft:hard_stained_glass_pane", 841);
+    public static final ItemType HARD_STAINED_GLASS_PANE = register("minecraft:hard_stained_glass_pane", 843);
 
     public static final ItemType HARD_WHITE_STAINED_GLASS = register("minecraft:hard_white_stained_glass", 254);
 
@@ -1902,7 +1920,13 @@ public final class ItemTypes {
 
     public static final ItemType ICE = register("minecraft:ice", 79);
 
+    public static final ItemType ICE_BALL = register("minecraft:ice_ball", 854);
+
     public static final ItemType ICE_BOMB = register("minecraft:ice_bomb", 611);
+
+    public static final ItemType ICE_CRYSTAL = register("minecraft:ice_crystal", 855);
+
+    public static final ItemType ICICLE = register("minecraft:icicle", 856);
 
     public static final ItemType INFESTED_CHISELED_STONE_BRICKS = register("minecraft:infested_chiseled_stone_bricks", -862);
 
@@ -1962,7 +1986,7 @@ public final class ItemTypes {
 
     public static final ItemType IRON_SHOVEL = register("minecraft:iron_shovel", 298);
 
-    public static final ItemType IRON_SPEAR = register("minecraft:iron_spear", 857);
+    public static final ItemType IRON_SPEAR = register("minecraft:iron_spear", 862);
 
     public static final ItemType IRON_SWORD = register("minecraft:iron_sword", 309);
 
@@ -2052,15 +2076,15 @@ public final class ItemTypes {
 
     public static final ItemType LEATHER_LEGGINGS = register("minecraft:leather_leggings", 340);
 
-    public static final ItemType LEAVES = register("minecraft:leaves", 808);
+    public static final ItemType LEAVES = register("minecraft:leaves", 809);
 
-    public static final ItemType LEAVES2 = register("minecraft:leaves2", 809);
+    public static final ItemType LEAVES2 = register("minecraft:leaves2", 810);
 
     public static final ItemType LECTERN = register("minecraft:lectern", -194);
 
     public static final ItemType LEVER = register("minecraft:lever", 69);
 
-    public static final ItemType LIGHT_BLOCK = register("minecraft:light_block", 844);
+    public static final ItemType LIGHT_BLOCK = register("minecraft:light_block", 846);
 
     public static final ItemType LIGHT_BLOCK_0 = register("minecraft:light_block_0", -215);
 
@@ -2094,7 +2118,7 @@ public final class ItemTypes {
 
     public static final ItemType LIGHT_BLOCK_9 = register("minecraft:light_block_9", -937);
 
-    public static final ItemType LIGHT_BLUE_BUNDLE = register("minecraft:light_blue_bundle", 868);
+    public static final ItemType LIGHT_BLUE_BUNDLE = register("minecraft:light_blue_bundle", 873);
 
     public static final ItemType LIGHT_BLUE_CANDLE = register("minecraft:light_blue_candle", -416);
 
@@ -2136,7 +2160,7 @@ public final class ItemTypes {
 
     public static final ItemType LIGHT_BLUE_WOOL_STAIRS = register("minecraft:light_blue_wool_stairs", -1154);
 
-    public static final ItemType LIGHT_GRAY_BUNDLE = register("minecraft:light_gray_bundle", 869);
+    public static final ItemType LIGHT_GRAY_BUNDLE = register("minecraft:light_gray_bundle", 874);
 
     public static final ItemType LIGHT_GRAY_CANDLE = register("minecraft:light_gray_candle", -421);
 
@@ -2184,7 +2208,7 @@ public final class ItemTypes {
 
     public static final ItemType LILY_OF_THE_VALLEY = register("minecraft:lily_of_the_valley", -839);
 
-    public static final ItemType LIME_BUNDLE = register("minecraft:lime_bundle", 870);
+    public static final ItemType LIME_BUNDLE = register("minecraft:lime_bundle", 875);
 
     public static final ItemType LIME_CANDLE = register("minecraft:lime_candle", -418);
 
@@ -2248,15 +2272,15 @@ public final class ItemTypes {
 
     public static final ItemType LODESTONE_COMPASS = register("minecraft:lodestone_compass", 618);
 
-    public static final ItemType LOG = register("minecraft:log", 793);
+    public static final ItemType LOG = register("minecraft:log", 794);
 
-    public static final ItemType LOG2 = register("minecraft:log2", 822);
+    public static final ItemType LOG2 = register("minecraft:log2", 823);
 
     public static final ItemType LOOM = register("minecraft:loom", -204);
 
     public static final ItemType MACE = register("minecraft:mace", 322);
 
-    public static final ItemType MAGENTA_BUNDLE = register("minecraft:magenta_bundle", 871);
+    public static final ItemType MAGENTA_BUNDLE = register("minecraft:magenta_bundle", 876);
 
     public static final ItemType MAGENTA_CANDLE = register("minecraft:magenta_candle", -415);
 
@@ -2372,7 +2396,7 @@ public final class ItemTypes {
 
     public static final ItemType MOJANG_BANNER_PATTERN = register("minecraft:mojang_banner_pattern", 594);
 
-    public static final ItemType MONSTER_EGG = register("minecraft:monster_egg", 824);
+    public static final ItemType MONSTER_EGG = register("minecraft:monster_egg", 825);
 
     public static final ItemType MOOSHROOM_SPAWN_EGG = register("minecraft:mooshroom_spawn_egg", 444);
 
@@ -2432,19 +2456,21 @@ public final class ItemTypes {
 
     public static final ItemType MUSIC_DISC_BLOCKS = register("minecraft:music_disc_blocks", 546);
 
-    public static final ItemType MUSIC_DISC_BOUNCE = register("minecraft:music_disc_bounce", 837);
+    public static final ItemType MUSIC_DISC_BOUNCE = register("minecraft:music_disc_bounce", 838);
 
     public static final ItemType MUSIC_DISC_CAT = register("minecraft:music_disc_cat", 545);
 
     public static final ItemType MUSIC_DISC_CHIRP = register("minecraft:music_disc_chirp", 547);
 
-    public static final ItemType MUSIC_DISC_CREATOR = register("minecraft:music_disc_creator", 832);
+    public static final ItemType MUSIC_DISC_CREATOR = register("minecraft:music_disc_creator", 833);
 
-    public static final ItemType MUSIC_DISC_CREATOR_MUSIC_BOX = register("minecraft:music_disc_creator_music_box", 833);
+    public static final ItemType MUSIC_DISC_CREATOR_MUSIC_BOX = register("minecraft:music_disc_creator_music_box", 834);
 
     public static final ItemType MUSIC_DISC_FAR = register("minecraft:music_disc_far", 548);
 
-    public static final ItemType MUSIC_DISC_LAVA_CHICKEN = register("minecraft:music_disc_lava_chicken", 836);
+    public static final ItemType MUSIC_DISC_FLURRY = register("minecraft:music_disc_flurry", 839);
+
+    public static final ItemType MUSIC_DISC_LAVA_CHICKEN = register("minecraft:music_disc_lava_chicken", 837);
 
     public static final ItemType MUSIC_DISC_MALL = register("minecraft:music_disc_mall", 549);
 
@@ -2454,7 +2480,7 @@ public final class ItemTypes {
 
     public static final ItemType MUSIC_DISC_PIGSTEP = register("minecraft:music_disc_pigstep", 635);
 
-    public static final ItemType MUSIC_DISC_PRECIPICE = register("minecraft:music_disc_precipice", 834);
+    public static final ItemType MUSIC_DISC_PRECIPICE = register("minecraft:music_disc_precipice", 835);
 
     public static final ItemType MUSIC_DISC_RELIC = register("minecraft:music_disc_relic", 715);
 
@@ -2462,7 +2488,7 @@ public final class ItemTypes {
 
     public static final ItemType MUSIC_DISC_STRAD = register("minecraft:music_disc_strad", 552);
 
-    public static final ItemType MUSIC_DISC_TEARS = register("minecraft:music_disc_tears", 835);
+    public static final ItemType MUSIC_DISC_TEARS = register("minecraft:music_disc_tears", 836);
 
     public static final ItemType MUSIC_DISC_WAIT = register("minecraft:music_disc_wait", 555);
 
@@ -2528,7 +2554,7 @@ public final class ItemTypes {
 
     public static final ItemType NETHERITE_SHOVEL = register("minecraft:netherite_shovel", 620);
 
-    public static final ItemType NETHERITE_SPEAR = register("minecraft:netherite_spear", 858);
+    public static final ItemType NETHERITE_SPEAR = register("minecraft:netherite_spear", 863);
 
     public static final ItemType NETHERITE_SWORD = register("minecraft:netherite_sword", 619);
 
@@ -2586,11 +2612,11 @@ public final class ItemTypes {
 
     public static final ItemType OMINOUS_BOTTLE = register("minecraft:ominous_bottle", 605);
 
-    public static final ItemType OMINOUS_TRIAL_KEY = register("minecraft:ominous_trial_key", 879);
+    public static final ItemType OMINOUS_TRIAL_KEY = register("minecraft:ominous_trial_key", 884);
 
     public static final ItemType OPEN_EYEBLOSSOM = register("minecraft:open_eyeblossom", -1018);
 
-    public static final ItemType ORANGE_BUNDLE = register("minecraft:orange_bundle", 872);
+    public static final ItemType ORANGE_BUNDLE = register("minecraft:orange_bundle", 877);
 
     public static final ItemType ORANGE_CANDLE = register("minecraft:orange_candle", -414);
 
@@ -2671,6 +2697,16 @@ public final class ItemTypes {
     public static final ItemType OXIDIZED_LIGHTNING_ROD = register("minecraft:oxidized_lightning_rod", -1061);
 
     public static final ItemType PACKED_ICE = register("minecraft:packed_ice", 174);
+
+    public static final ItemType PACKED_ICE_BRICK_DOUBLE_SLAB = register("minecraft:packed_ice_brick_double_slab", -1260);
+
+    public static final ItemType PACKED_ICE_BRICK_SLAB = register("minecraft:packed_ice_brick_slab", -1256);
+
+    public static final ItemType PACKED_ICE_BRICK_STAIRS = register("minecraft:packed_ice_brick_stairs", -1257);
+
+    public static final ItemType PACKED_ICE_BRICK_WALL = register("minecraft:packed_ice_brick_wall", -1259);
+
+    public static final ItemType PACKED_ICE_BRICKS = register("minecraft:packed_ice_bricks", -1250);
 
     public static final ItemType PACKED_MUD = register("minecraft:packed_mud", -477);
 
@@ -2758,7 +2794,7 @@ public final class ItemTypes {
 
     public static final ItemType PILLAGER_SPAWN_EGG = register("minecraft:pillager_spawn_egg", 496);
 
-    public static final ItemType PINK_BUNDLE = register("minecraft:pink_bundle", 873);
+    public static final ItemType PINK_BUNDLE = register("minecraft:pink_bundle", 878);
 
     public static final ItemType PINK_CANDLE = register("minecraft:pink_candle", -419);
 
@@ -2814,7 +2850,7 @@ public final class ItemTypes {
 
     public static final ItemType PITCHER_POD = register("minecraft:pitcher_pod", 297);
 
-    public static final ItemType PLANKS = register("minecraft:planks", 816);
+    public static final ItemType PLANKS = register("minecraft:planks", 817);
 
     public static final ItemType PLAYER_HEAD = register("minecraft:player_head", -967);
 
@@ -2861,6 +2897,26 @@ public final class ItemTypes {
     public static final ItemType POLISHED_BLACKSTONE_STAIRS = register("minecraft:polished_blackstone_stairs", -292);
 
     public static final ItemType POLISHED_BLACKSTONE_WALL = register("minecraft:polished_blackstone_wall", -297);
+
+    public static final ItemType POLISHED_CALCITE = register("minecraft:polished_calcite", -1275);
+
+    public static final ItemType POLISHED_CALCITE_BRICK_DOUBLE_SLAB = register("minecraft:polished_calcite_brick_double_slab", -1278);
+
+    public static final ItemType POLISHED_CALCITE_BRICK_SLAB = register("minecraft:polished_calcite_brick_slab", -1277);
+
+    public static final ItemType POLISHED_CALCITE_BRICK_STAIRS = register("minecraft:polished_calcite_brick_stairs", -1276);
+
+    public static final ItemType POLISHED_CALCITE_BRICK_WALL = register("minecraft:polished_calcite_brick_wall", -1279);
+
+    public static final ItemType POLISHED_CALCITE_BRICKS = register("minecraft:polished_calcite_bricks", -1280);
+
+    public static final ItemType POLISHED_CALCITE_DOUBLE_SLAB = register("minecraft:polished_calcite_double_slab", -1273);
+
+    public static final ItemType POLISHED_CALCITE_SLAB = register("minecraft:polished_calcite_slab", -1272);
+
+    public static final ItemType POLISHED_CALCITE_STAIRS = register("minecraft:polished_calcite_stairs", -1271);
+
+    public static final ItemType POLISHED_CALCITE_WALL = register("minecraft:polished_calcite_wall", -1274);
 
     public static final ItemType POLISHED_CINNABAR = register("minecraft:polished_cinnabar", -1114);
 
@@ -3022,7 +3078,7 @@ public final class ItemTypes {
 
     public static final ItemType PUMPKIN_STEM = register("minecraft:pumpkin_stem", 104);
 
-    public static final ItemType PURPLE_BUNDLE = register("minecraft:purple_bundle", 874);
+    public static final ItemType PURPLE_BUNDLE = register("minecraft:purple_bundle", 879);
 
     public static final ItemType PURPLE_CANDLE = register("minecraft:purple_candle", -423);
 
@@ -3122,7 +3178,7 @@ public final class ItemTypes {
 
     public static final ItemType RECOVERY_COMPASS = register("minecraft:recovery_compass", 661);
 
-    public static final ItemType RED_BUNDLE = register("minecraft:red_bundle", 875);
+    public static final ItemType RED_BUNDLE = register("minecraft:red_bundle", 880);
 
     public static final ItemType RED_CANDLE = register("minecraft:red_candle", -427);
 
@@ -3144,7 +3200,7 @@ public final class ItemTypes {
 
     public static final ItemType RED_DYE = register("minecraft:red_dye", 399);
 
-    public static final ItemType RED_FLOWER = register("minecraft:red_flower", 813);
+    public static final ItemType RED_FLOWER = register("minecraft:red_flower", 814);
 
     public static final ItemType RED_GLAZED_TERRACOTTA = register("minecraft:red_glazed_terracotta", 234);
 
@@ -3178,7 +3234,7 @@ public final class ItemTypes {
 
     public static final ItemType RED_SANDSTONE_WALL = register("minecraft:red_sandstone_wall", -982);
 
-    public static final ItemType RED_SHRUB = register("minecraft:red_shrub", 852);
+    public static final ItemType RED_SHRUB = register("minecraft:red_shrub", 857);
 
     public static final ItemType RED_SHULKER_BOX = register("minecraft:red_shulker_box", -626);
 
@@ -3262,7 +3318,7 @@ public final class ItemTypes {
 
     public static final ItemType SANDSTONE_WALL = register("minecraft:sandstone_wall", -975);
 
-    public static final ItemType SAPLING = register("minecraft:sapling", 807);
+    public static final ItemType SAPLING = register("minecraft:sapling", 808);
 
     public static final ItemType SCAFFOLDING = register("minecraft:scaffolding", -165);
 
@@ -3294,7 +3350,7 @@ public final class ItemTypes {
 
     public static final ItemType SHEEP_SPAWN_EGG = register("minecraft:sheep_spawn_egg", 442);
 
-    public static final ItemType SHELF_MUSHROOM = register("minecraft:shelf_mushroom", 853);
+    public static final ItemType SHELF_MUSHROOM = register("minecraft:shelf_mushroom", 858);
 
     public static final ItemType SHELTER_POTTERY_SHERD = register("minecraft:shelter_pottery_sherd", 692);
 
@@ -3306,7 +3362,7 @@ public final class ItemTypes {
 
     public static final ItemType SHROOMLIGHT = register("minecraft:shroomlight", -230);
 
-    public static final ItemType SHULKER_BOX = register("minecraft:shulker_box", 830);
+    public static final ItemType SHULKER_BOX = register("minecraft:shulker_box", 831);
 
     public static final ItemType SHULKER_SHELL = register("minecraft:shulker_shell", 576);
 
@@ -3386,6 +3442,16 @@ public final class ItemTypes {
 
     public static final ItemType SNOW = register("minecraft:snow", 80);
 
+    public static final ItemType SNOW_BRICK_DOUBLE_SLAB = register("minecraft:snow_brick_double_slab", -1264);
+
+    public static final ItemType SNOW_BRICK_SLAB = register("minecraft:snow_brick_slab", -1263);
+
+    public static final ItemType SNOW_BRICK_STAIRS = register("minecraft:snow_brick_stairs", -1262);
+
+    public static final ItemType SNOW_BRICK_WALL = register("minecraft:snow_brick_wall", -1265);
+
+    public static final ItemType SNOW_BRICKS = register("minecraft:snow_bricks", -1261);
+
     public static final ItemType SNOW_GOLEM_SPAWN_EGG = register("minecraft:snow_golem_spawn_egg", 511);
 
     public static final ItemType SNOW_LAYER = register("minecraft:snow_layer", 78);
@@ -3406,7 +3472,7 @@ public final class ItemTypes {
 
     public static final ItemType SPARKLER = register("minecraft:sparkler", 616);
 
-    public static final ItemType SPAWN_EGG = register("minecraft:spawn_egg", 850);
+    public static final ItemType SPAWN_EGG = register("minecraft:spawn_egg", 852);
 
     public static final ItemType SPIDER_EYE = register("minecraft:spider_eye", 278);
 
@@ -3466,9 +3532,9 @@ public final class ItemTypes {
 
     public static final ItemType SQUID_SPAWN_EGG = register("minecraft:squid_spawn_egg", 454);
 
-    public static final ItemType STAINED_GLASS = register("minecraft:stained_glass", 828);
+    public static final ItemType STAINED_GLASS = register("minecraft:stained_glass", 829);
 
-    public static final ItemType STAINED_GLASS_PANE = register("minecraft:stained_glass_pane", 829);
+    public static final ItemType STAINED_GLASS_PANE = register("minecraft:stained_glass_pane", 830);
 
     public static final ItemType STAINED_HARDENED_CLAY = register("minecraft:stained_hardened_clay", 720);
 
@@ -3486,13 +3552,13 @@ public final class ItemTypes {
 
     public static final ItemType STONE_AXE = register("minecraft:stone_axe", 317);
 
-    public static final ItemType STONE_BLOCK_SLAB = register("minecraft:stone_block_slab", 797);
+    public static final ItemType STONE_BLOCK_SLAB = register("minecraft:stone_block_slab", 798);
 
-    public static final ItemType STONE_BLOCK_SLAB2 = register("minecraft:stone_block_slab2", 798);
+    public static final ItemType STONE_BLOCK_SLAB2 = register("minecraft:stone_block_slab2", 799);
 
-    public static final ItemType STONE_BLOCK_SLAB3 = register("minecraft:stone_block_slab3", 799);
+    public static final ItemType STONE_BLOCK_SLAB3 = register("minecraft:stone_block_slab3", 800);
 
-    public static final ItemType STONE_BLOCK_SLAB4 = register("minecraft:stone_block_slab4", 800);
+    public static final ItemType STONE_BLOCK_SLAB4 = register("minecraft:stone_block_slab4", 801);
 
     public static final ItemType STONE_BRICK_DOUBLE_SLAB = register("minecraft:stone_brick_double_slab", -881);
 
@@ -3514,13 +3580,13 @@ public final class ItemTypes {
 
     public static final ItemType STONE_SHOVEL = register("minecraft:stone_shovel", 315);
 
-    public static final ItemType STONE_SPEAR = register("minecraft:stone_spear", 859);
+    public static final ItemType STONE_SPEAR = register("minecraft:stone_spear", 864);
 
     public static final ItemType STONE_STAIRS = register("minecraft:stone_stairs", 67);
 
     public static final ItemType STONE_SWORD = register("minecraft:stone_sword", 314);
 
-    public static final ItemType STONEBRICK = register("minecraft:stonebrick", 795);
+    public static final ItemType STONEBRICK = register("minecraft:stonebrick", 796);
 
     public static final ItemType STONECUTTER = register("minecraft:stonecutter", 245);
 
@@ -3638,7 +3704,7 @@ public final class ItemTypes {
 
     public static final ItemType TALL_GRASS = register("minecraft:tall_grass", -864);
 
-    public static final ItemType TALLGRASS = register("minecraft:tallgrass", 821);
+    public static final ItemType TALLGRASS = register("minecraft:tallgrass", 822);
 
     public static final ItemType TARGET = register("minecraft:target", -239);
 
@@ -3666,7 +3732,7 @@ public final class ItemTypes {
 
     public static final ItemType TRAPPED_CHEST = register("minecraft:trapped_chest", 146);
 
-    public static final ItemType TRIAL_KEY = register("minecraft:trial_key", 880);
+    public static final ItemType TRIAL_KEY = register("minecraft:trial_key", 885);
 
     public static final ItemType TRIAL_SPAWNER = register("minecraft:trial_spawner", -315);
 
@@ -3980,7 +4046,7 @@ public final class ItemTypes {
 
     public static final ItemType WHEAT_SEEDS = register("minecraft:wheat_seeds", 291);
 
-    public static final ItemType WHITE_BUNDLE = register("minecraft:white_bundle", 876);
+    public static final ItemType WHITE_BUNDLE = register("minecraft:white_bundle", 881);
 
     public static final ItemType WHITE_CANDLE = register("minecraft:white_candle", -413);
 
@@ -4028,7 +4094,7 @@ public final class ItemTypes {
 
     public static final ItemType WILDFLOWERS = register("minecraft:wildflowers", -1024);
 
-    public static final ItemType WIND_CHARGE = register("minecraft:wind_charge", 881);
+    public static final ItemType WIND_CHARGE = register("minecraft:wind_charge", 886);
 
     public static final ItemType WITCH_SPAWN_EGG = register("minecraft:witch_spawn_egg", 456);
 
@@ -4044,7 +4110,7 @@ public final class ItemTypes {
 
     public static final ItemType WOLF_SPAWN_EGG = register("minecraft:wolf_spawn_egg", 443);
 
-    public static final ItemType WOOD = register("minecraft:wood", 831);
+    public static final ItemType WOOD = register("minecraft:wood", 832);
 
     public static final ItemType WOODEN_AXE = register("minecraft:wooden_axe", 313);
 
@@ -4060,19 +4126,19 @@ public final class ItemTypes {
 
     public static final ItemType WOODEN_SHOVEL = register("minecraft:wooden_shovel", 311);
 
-    public static final ItemType WOODEN_SLAB = register("minecraft:wooden_slab", 812);
+    public static final ItemType WOODEN_SLAB = register("minecraft:wooden_slab", 813);
 
-    public static final ItemType WOODEN_SPEAR = register("minecraft:wooden_spear", 860);
+    public static final ItemType WOODEN_SPEAR = register("minecraft:wooden_spear", 865);
 
     public static final ItemType WOODEN_SWORD = register("minecraft:wooden_sword", 310);
 
-    public static final ItemType WOOL = register("minecraft:wool", 791);
+    public static final ItemType WOOL = register("minecraft:wool", 792);
 
     public static final ItemType WRITABLE_BOOK = register("minecraft:writable_book", 521);
 
     public static final ItemType WRITTEN_BOOK = register("minecraft:written_book", 522);
 
-    public static final ItemType YELLOW_BUNDLE = register("minecraft:yellow_bundle", 877);
+    public static final ItemType YELLOW_BUNDLE = register("minecraft:yellow_bundle", 882);
 
     public static final ItemType YELLOW_CANDLE = register("minecraft:yellow_candle", -417);
 

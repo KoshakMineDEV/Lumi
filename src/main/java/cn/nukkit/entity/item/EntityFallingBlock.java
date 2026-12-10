@@ -230,10 +230,11 @@ public class EntityFallingBlock extends Entity {
                         }
                         //== 临时修复掉落方块问题
 
-                        if (event.getTo().getId() == Item.ANVIL || blockId == Item.POINTED_DRIPSTONE) {
+                        if (event.getTo().getId() == Item.ANVIL || blockId == Item.POINTED_DRIPSTONE
+                                || blockId == BlockID.ICICLE) {
                             if (blockId == Item.ANVIL) {
                                 this.getLevel().addLevelEvent(this, LevelEventPacket.EVENT_SOUND_ANVIL_FALL);
-                            } else {
+                            } else if (blockId == Item.POINTED_DRIPSTONE) {
                                 getLevel().addLevelEvent(block, LevelEventPacket.EVENT_SOUND_POINTED_DRIPSTONE_LAND);
                             }
 

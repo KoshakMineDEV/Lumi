@@ -104,6 +104,8 @@ public enum Sound {
 
     BLOCK_BAMBOO_HIT("block.bamboo.hit"),
 
+    BLOCK_BAMBOO_LAND("block.bamboo.land"),
+
     BLOCK_BAMBOO_PLACE("block.bamboo.place"),
 
     BLOCK_BAMBOO_STEP("block.bamboo.step"),
@@ -111,6 +113,8 @@ public enum Sound {
     BLOCK_BAMBOO_SAPLING_BREAK("block.bamboo_sapling.break"),
 
     BLOCK_BAMBOO_SAPLING_PLACE("block.bamboo_sapling.place"),
+
+    BLOCK_BAMBOO_WOOD_HANGING_SIGN_HIT("block.bamboo_wood_hanging_sign.hit"),
 
     BLOCK_BARREL_CLOSE("block.barrel.close"),
 
@@ -130,7 +134,37 @@ public enum Sound {
 
     BLOCK_BLASTFURNACE_FIRE_CRACKLE("block.blastfurnace.fire_crackle"),
 
+    BLOCK_BLUE_ICE_BREAK("block.blue_ice.break"),
+
+    BLOCK_BLUE_ICE_FALL("block.blue_ice.fall"),
+
+    BLOCK_BLUE_ICE_HIT("block.blue_ice.hit"),
+
+    BLOCK_BLUE_ICE_JUMP("block.blue_ice.jump"),
+
+    BLOCK_BLUE_ICE_LAND("block.blue_ice.land"),
+
+    BLOCK_BLUE_ICE_PLACE("block.blue_ice.place"),
+
+    BLOCK_BLUE_ICE_STEP("block.blue_ice.step"),
+
     BLOCK_BOWHIT("block.bowhit"),
+
+    BLOCK_BRITTLE_ICE_BREAK("block.brittle_ice.break"),
+
+    BLOCK_BRITTLE_ICE_CRACK("block.brittle_ice.crack"),
+
+    BLOCK_BRITTLE_ICE_FALL("block.brittle_ice.fall"),
+
+    BLOCK_BRITTLE_ICE_HIT("block.brittle_ice.hit"),
+
+    BLOCK_BRITTLE_ICE_JUMP("block.brittle_ice.jump"),
+
+    BLOCK_BRITTLE_ICE_LAND("block.brittle_ice.land"),
+
+    BLOCK_BRITTLE_ICE_PLACE("block.brittle_ice.place"),
+
+    BLOCK_BRITTLE_ICE_STEP("block.brittle_ice.step"),
 
     BLOCK_CACTUS_FLOWER_BREAK("block.cactus_flower.break"),
 
@@ -142,6 +176,22 @@ public enum Sound {
 
     BLOCK_CAVE_VINES_PLACE("block.cave_vines.place"),
 
+    BLOCK_CHERRY_WOOD_HANGING_SIGN_HIT("block.cherry_wood_hanging_sign.hit"),
+
+    BLOCK_CHISELED_SOULSHALE_BREAK("block.chiseled_soulshale.break"),
+
+    BLOCK_CHISELED_SOULSHALE_FALL("block.chiseled_soulshale.fall"),
+
+    BLOCK_CHISELED_SOULSHALE_HIT("block.chiseled_soulshale.hit"),
+
+    BLOCK_CHISELED_SOULSHALE_JUMP("block.chiseled_soulshale.jump"),
+
+    BLOCK_CHISELED_SOULSHALE_LAND("block.chiseled_soulshale.land"),
+
+    BLOCK_CHISELED_SOULSHALE_PLACE("block.chiseled_soulshale.place"),
+
+    BLOCK_CHISELED_SOULSHALE_STEP("block.chiseled_soulshale.step"),
+
     BLOCK_CHORUSFLOWER_DEATH("block.chorusflower.death"),
 
     BLOCK_CHORUSFLOWER_GROW("block.chorusflower.grow"),
@@ -152,11 +202,17 @@ public enum Sound {
 
     BLOCK_CINNABAR_HIT("block.cinnabar.hit"),
 
+    BLOCK_CINNABAR_JUMP("block.cinnabar.jump"),
+
+    BLOCK_CINNABAR_LAND("block.cinnabar.land"),
+
     BLOCK_CINNABAR_PLACE("block.cinnabar.place"),
 
     BLOCK_CINNABAR_STEP("block.cinnabar.step"),
 
     BLOCK_CLICK("block.click"),
+
+    BLOCK_COMPARATOR_CLICK("block.comparator.click"),
 
     BLOCK_COMPOSTER_EMPTY("block.composter.empty"),
 
@@ -200,6 +256,10 @@ public enum Sound {
 
     BLOCK_CREAKING_HEART_HIT("block.creaking_heart.hit"),
 
+    BLOCK_CREAKING_HEART_JUMP("block.creaking_heart.jump"),
+
+    BLOCK_CREAKING_HEART_LAND("block.creaking_heart.land"),
+
     BLOCK_CREAKING_HEART_PLACE("block.creaking_heart.place"),
 
     BLOCK_CREAKING_HEART_SPAWN_MOB("block.creaking_heart.spawn_mob"),
@@ -214,6 +274,10 @@ public enum Sound {
 
     BLOCK_DECORATED_POT_INSERT_FAIL("block.decorated_pot.insert_fail"),
 
+    BLOCK_DISPENSER_CLICK("block.dispenser.click"),
+
+    BLOCK_DISPENSER_FAIL("block.dispenser.fail"),
+
     BLOCK_DRIED_GHAST_AMBIENT("block.dried_ghast.ambient"),
 
     BLOCK_DRIED_GHAST_AMBIENT_WATER("block.dried_ghast.ambient_water"),
@@ -221,6 +285,10 @@ public enum Sound {
     BLOCK_DRIED_GHAST_BREAK("block.dried_ghast.break"),
 
     BLOCK_DRIED_GHAST_FALL("block.dried_ghast.fall"),
+
+    BLOCK_DRIED_GHAST_JUMP("block.dried_ghast.jump"),
+
+    BLOCK_DRIED_GHAST_LAND("block.dried_ghast.land"),
 
     BLOCK_DRIED_GHAST_PLACE("block.dried_ghast.place"),
 
@@ -252,9 +320,71 @@ public enum Sound {
 
     BLOCK_FIREFLY_BUSH_AMBIENT("block.firefly_bush.ambient"),
 
+    BLOCK_FROSTED_ICE_BREAK("block.frosted_ice.break"),
+
+    BLOCK_FROSTED_ICE_FALL("block.frosted_ice.fall"),
+
+    BLOCK_FROSTED_ICE_HIT("block.frosted_ice.hit"),
+
+    BLOCK_FROSTED_ICE_JUMP("block.frosted_ice.jump"),
+
+    BLOCK_FROSTED_ICE_LAND("block.frosted_ice.land"),
+
+    BLOCK_FROSTED_ICE_PLACE("block.frosted_ice.place"),
+
+    BLOCK_FROSTED_ICE_STEP("block.frosted_ice.step"),
+
     BLOCK_FURNACE_LIT("block.furnace.lit"),
 
     BLOCK_GRINDSTONE_USE("block.grindstone.use"),
+
+    BLOCK_HANGING_SIGN_HIT("block.hanging_sign.hit"),
+
+    BLOCK_ICE_AMBIENT("block.ice.ambient"),
+
+    BLOCK_ICE_BREAK("block.ice.break"),
+
+    BLOCK_ICE_FALL("block.ice.fall"),
+
+    BLOCK_ICE_HIT("block.ice.hit"),
+
+    BLOCK_ICE_JUMP("block.ice.jump"),
+
+    BLOCK_ICE_LAND("block.ice.land"),
+
+    BLOCK_ICE_PLACE("block.ice.place"),
+
+    BLOCK_ICE_STEP("block.ice.step"),
+
+    BLOCK_ICE_CRYSTAL_AMBIENT("block.ice_crystal.ambient"),
+
+    BLOCK_ICE_CRYSTAL_BREAK("block.ice_crystal.break"),
+
+    BLOCK_ICE_CRYSTAL_FALL("block.ice_crystal.fall"),
+
+    BLOCK_ICE_CRYSTAL_HIT("block.ice_crystal.hit"),
+
+    BLOCK_ICE_CRYSTAL_JUMP("block.ice_crystal.jump"),
+
+    BLOCK_ICE_CRYSTAL_LAND("block.ice_crystal.land"),
+
+    BLOCK_ICE_CRYSTAL_PLACE("block.ice_crystal.place"),
+
+    BLOCK_ICE_CRYSTAL_STEP("block.ice_crystal.step"),
+
+    BLOCK_ICICLE_BREAK("block.icicle.break"),
+
+    BLOCK_ICICLE_FALL("block.icicle.fall"),
+
+    BLOCK_ICICLE_HIT("block.icicle.hit"),
+
+    BLOCK_ICICLE_JUMP("block.icicle.jump"),
+
+    BLOCK_ICICLE_LAND("block.icicle.land"),
+
+    BLOCK_ICICLE_PLACE("block.icicle.place"),
+
+    BLOCK_ICICLE_STEP("block.icicle.step"),
 
     BLOCK_ITEMFRAME_ADD_ITEM("block.itemframe.add_item"),
 
@@ -272,11 +402,17 @@ public enum Sound {
 
     BLOCK_LANTERN_HIT("block.lantern.hit"),
 
+    BLOCK_LANTERN_LAND("block.lantern.land"),
+
     BLOCK_LANTERN_PLACE("block.lantern.place"),
 
     BLOCK_LANTERN_STEP("block.lantern.step"),
 
     BLOCK_LEAF_LITTER_BREAK("block.leaf_litter.break"),
+
+    BLOCK_LEAF_LITTER_JUMP("block.leaf_litter.jump"),
+
+    BLOCK_LEAF_LITTER_LAND("block.leaf_litter.land"),
 
     BLOCK_LEAF_LITTER_PLACE("block.leaf_litter.place"),
 
@@ -290,11 +426,19 @@ public enum Sound {
 
     BLOCK_MANGROVE_ROOTS_HIT("block.mangrove_roots.hit"),
 
+    BLOCK_MANGROVE_ROOTS_JUMP("block.mangrove_roots.jump"),
+
+    BLOCK_MANGROVE_ROOTS_LAND("block.mangrove_roots.land"),
+
     BLOCK_MANGROVE_ROOTS_PLACE("block.mangrove_roots.place"),
 
     BLOCK_MANGROVE_ROOTS_STEP("block.mangrove_roots.step"),
 
     BLOCK_MOB_SPAWNER_BREAK("block.mob_spawner.break"),
+
+    BLOCK_MOB_SPAWNER_JUMP("block.mob_spawner.jump"),
+
+    BLOCK_MOB_SPAWNER_LAND("block.mob_spawner.land"),
 
     BLOCK_MOB_SPAWNER_PLACE("block.mob_spawner.place"),
 
@@ -306,6 +450,10 @@ public enum Sound {
 
     BLOCK_MUD_HIT("block.mud.hit"),
 
+    BLOCK_MUD_JUMP("block.mud.jump"),
+
+    BLOCK_MUD_LAND("block.mud.land"),
+
     BLOCK_MUD_PLACE("block.mud.place"),
 
     BLOCK_MUD_STEP("block.mud.step"),
@@ -315,6 +463,10 @@ public enum Sound {
     BLOCK_MUD_BRICKS_FALL("block.mud_bricks.fall"),
 
     BLOCK_MUD_BRICKS_HIT("block.mud_bricks.hit"),
+
+    BLOCK_MUD_BRICKS_JUMP("block.mud_bricks.jump"),
+
+    BLOCK_MUD_BRICKS_LAND("block.mud_bricks.land"),
 
     BLOCK_MUD_BRICKS_PLACE("block.mud_bricks.place"),
 
@@ -326,9 +478,29 @@ public enum Sound {
 
     BLOCK_MUDDY_MANGROVE_ROOTS_HIT("block.muddy_mangrove_roots.hit"),
 
+    BLOCK_MUDDY_MANGROVE_ROOTS_JUMP("block.muddy_mangrove_roots.jump"),
+
+    BLOCK_MUDDY_MANGROVE_ROOTS_LAND("block.muddy_mangrove_roots.land"),
+
     BLOCK_MUDDY_MANGROVE_ROOTS_PLACE("block.muddy_mangrove_roots.place"),
 
     BLOCK_MUDDY_MANGROVE_ROOTS_STEP("block.muddy_mangrove_roots.step"),
+
+    BLOCK_NETHER_WOOD_HANGING_SIGN_HIT("block.nether_wood_hanging_sign.hit"),
+
+    BLOCK_PACKED_ICE_BREAK("block.packed_ice.break"),
+
+    BLOCK_PACKED_ICE_FALL("block.packed_ice.fall"),
+
+    BLOCK_PACKED_ICE_HIT("block.packed_ice.hit"),
+
+    BLOCK_PACKED_ICE_JUMP("block.packed_ice.jump"),
+
+    BLOCK_PACKED_ICE_LAND("block.packed_ice.land"),
+
+    BLOCK_PACKED_ICE_PLACE("block.packed_ice.place"),
+
+    BLOCK_PACKED_ICE_STEP("block.packed_ice.step"),
 
     BLOCK_PACKED_MUD_BREAK("block.packed_mud.break"),
 
@@ -336,11 +508,27 @@ public enum Sound {
 
     BLOCK_PACKED_MUD_HIT("block.packed_mud.hit"),
 
+    BLOCK_PACKED_MUD_JUMP("block.packed_mud.jump"),
+
+    BLOCK_PACKED_MUD_LAND("block.packed_mud.land"),
+
     BLOCK_PACKED_MUD_PLACE("block.packed_mud.place"),
 
     BLOCK_PACKED_MUD_STEP("block.packed_mud.step"),
 
+    BLOCK_PAINTING_BREAK("block.painting.break"),
+
+    BLOCK_PAINTING_PLACE("block.painting.place"),
+
     BLOCK_PALE_HANGING_MOSS_AMBIENT("block.pale_hanging_moss.ambient"),
+
+    BLOCK_POLISHED_TUFF_BREAK("block.polished_tuff.break"),
+
+    BLOCK_POLISHED_TUFF_HIT("block.polished_tuff.hit"),
+
+    BLOCK_POLISHED_TUFF_JUMP("block.polished_tuff.jump"),
+
+    BLOCK_POLISHED_TUFF_LAND("block.polished_tuff.land"),
 
     BLOCK_POPLAR_LEAVES_AMBIENT("block.poplar_leaves.ambient"),
 
@@ -374,6 +562,10 @@ public enum Sound {
 
     BLOCK_POTENT_SULFUR_HIT("block.potent_sulfur.hit"),
 
+    BLOCK_POTENT_SULFUR_JUMP("block.potent_sulfur.jump"),
+
+    BLOCK_POTENT_SULFUR_LAND("block.potent_sulfur.land"),
+
     BLOCK_POTENT_SULFUR_PLACE("block.potent_sulfur.place"),
 
     BLOCK_POTENT_SULFUR_STEP("block.potent_sulfur.step"),
@@ -388,6 +580,10 @@ public enum Sound {
 
     BLOCK_RESIN_HIT("block.resin.hit"),
 
+    BLOCK_RESIN_JUMP("block.resin.jump"),
+
+    BLOCK_RESIN_LAND("block.resin.land"),
+
     BLOCK_RESIN_PLACE("block.resin.place"),
 
     BLOCK_RESIN_STEP("block.resin.step"),
@@ -397,6 +593,10 @@ public enum Sound {
     BLOCK_RESIN_BRICK_FALL("block.resin_brick.fall"),
 
     BLOCK_RESIN_BRICK_HIT("block.resin_brick.hit"),
+
+    BLOCK_RESIN_BRICK_JUMP("block.resin_brick.jump"),
+
+    BLOCK_RESIN_BRICK_LAND("block.resin_brick.land"),
 
     BLOCK_RESIN_BRICK_PLACE("block.resin_brick.place"),
 
@@ -411,6 +611,8 @@ public enum Sound {
     BLOCK_SCAFFOLDING_FALL("block.scaffolding.fall"),
 
     BLOCK_SCAFFOLDING_HIT("block.scaffolding.hit"),
+
+    BLOCK_SCAFFOLDING_LAND("block.scaffolding.land"),
 
     BLOCK_SCAFFOLDING_PLACE("block.scaffolding.place"),
 
@@ -433,6 +635,8 @@ public enum Sound {
     BLOCK_SHELF_MUSHROOM_BREAK("block.shelf_mushroom.break"),
 
     BLOCK_SHELF_MUSHROOM_FALL("block.shelf_mushroom.fall"),
+
+    BLOCK_SHELF_MUSHROOM_JUMP("block.shelf_mushroom.jump"),
 
     BLOCK_SHELF_MUSHROOM_LAND("block.shelf_mushroom.land"),
 
@@ -472,6 +676,10 @@ public enum Sound {
 
     BLOCK_SULFUR_HIT("block.sulfur.hit"),
 
+    BLOCK_SULFUR_JUMP("block.sulfur.jump"),
+
+    BLOCK_SULFUR_LAND("block.sulfur.land"),
+
     BLOCK_SULFUR_PLACE("block.sulfur.place"),
 
     BLOCK_SULFUR_STEP("block.sulfur.step"),
@@ -481,6 +689,8 @@ public enum Sound {
     BLOCK_SULFUR_SPIKE_FALL("block.sulfur_spike.fall"),
 
     BLOCK_SULFUR_SPIKE_HIT("block.sulfur_spike.hit"),
+
+    BLOCK_SULFUR_SPIKE_JUMP("block.sulfur_spike.jump"),
 
     BLOCK_SULFUR_SPIKE_LAND("block.sulfur_spike.land"),
 
@@ -495,6 +705,16 @@ public enum Sound {
     BLOCK_SWEET_BERRY_BUSH_PICK("block.sweet_berry_bush.pick"),
 
     BLOCK_SWEET_BERRY_BUSH_PLACE("block.sweet_berry_bush.place"),
+
+    BLOCK_TRIPWIRE_CLICK("block.tripwire.click"),
+
+    BLOCK_TUFF_BREAK("block.tuff.break"),
+
+    BLOCK_TUFF_HIT("block.tuff.hit"),
+
+    BLOCK_TUFF_BRICKS_BREAK("block.tuff_bricks.break"),
+
+    BLOCK_TUFF_BRICKS_HIT("block.tuff_bricks.hit"),
 
     BLOCK_TURTLE_EGG_BREAK("block.turtle_egg.break"),
 
@@ -592,6 +812,8 @@ public enum Sound {
 
     BREAK_SCULK_VEIN("break.sculk_vein"),
 
+    BREAK_SLIME("break.slime"),
+
     BREAK_SMALL_AMETHYST_BUD("break.small_amethyst_bud"),
 
     BREAK_SPONGE("break.sponge"),
@@ -664,7 +886,11 @@ public enum Sound {
 
     CAULDRON_CLEANBANNER("cauldron.cleanbanner"),
 
+    CAULDRON_CLEANSHULKERBOX("cauldron.cleanshulkerbox"),
+
     CAULDRON_DYEARMOR("cauldron.dyearmor"),
+
+    CAULDRON_DYESHULKERBOX("cauldron.dyeshulkerbox"),
 
     CAULDRON_EXPLODE("cauldron.explode"),
 
@@ -878,11 +1104,37 @@ public enum Sound {
 
     ENTITY_CUSHION_SIT("entity.cushion.sit"),
 
+    ENTITY_EGG_THROW("entity.egg.throw"),
+
+    ENTITY_ENDER_EYE_DEATH("entity.ender_eye.death"),
+
+    ENTITY_ENDER_EYE_LAUNCH("entity.ender_eye.launch"),
+
+    ENTITY_ENDER_PEARL_THROW("entity.ender_pearl.throw"),
+
+    ENTITY_FISHING_BOBBER_THROW("entity.fishing_bobber.throw"),
+
     ENTITY_FOX_TELEPORT("entity.fox.teleport"),
 
     ENTITY_GENERIC_SPLASH("entity.generic.splash"),
 
+    ENTITY_GENERIC_TELEPORT("entity.generic.teleport"),
+
+    ENTITY_ICE_BALL_BREAK("entity.ice_ball.break"),
+
+    ENTITY_ICE_BALL_THROW("entity.ice_ball.throw"),
+
     ENTITY_PLAYER_TELEPORT("entity.player.teleport"),
+
+    ENTITY_POTION_THROW("entity.potion.throw"),
+
+    ENTITY_SNOWBALL_THROW("entity.snowball.throw"),
+
+    ENTITY_SPLASH_POTION_BREAK("entity.splash_potion.break"),
+
+    ENTITY_SPLASH_POTION_THROW("entity.splash_potion.throw"),
+
+    ENTITY_WIND_CHARGE_THROW("entity.wind_charge.throw"),
 
     ENTITY_WITHER_SKELETON_AMBIENT("entity.wither_skeleton.ambient"),
 
@@ -1240,9 +1492,19 @@ public enum Sound {
 
     ITEM_WOODEN_SPEAR_USE("item.wooden_spear.use"),
 
+    JUMP_AMETHYST_BLOCK("jump.amethyst_block"),
+
+    JUMP_AMETHYST_CLUSTER("jump.amethyst_cluster"),
+
     JUMP_ANCIENT_DEBRIS("jump.ancient_debris"),
 
+    JUMP_ANVIL("jump.anvil"),
+
     JUMP_AZALEA("jump.azalea"),
+
+    JUMP_AZALEA_LEAVES("jump.azalea_leaves"),
+
+    JUMP_BAMBOO_WOOD("jump.bamboo_wood"),
 
     JUMP_BASALT("jump.basalt"),
 
@@ -1250,13 +1512,31 @@ public enum Sound {
 
     JUMP_BONE_BLOCK("jump.bone_block"),
 
+    JUMP_CALCITE("jump.calcite"),
+
+    JUMP_CANDLE("jump.candle"),
+
     JUMP_CAVE_VINES("jump.cave_vines"),
 
     JUMP_CHAIN("jump.chain"),
 
+    JUMP_CHERRY_LEAVES("jump.cherry_leaves"),
+
+    JUMP_CHERRY_WOOD("jump.cherry_wood"),
+
+    JUMP_CHISELED_BOOKSHELF("jump.chiseled_bookshelf"),
+
     JUMP_CLOTH("jump.cloth"),
 
+    JUMP_COPPER("jump.copper"),
+
+    JUMP_COPPER_BULB("jump.copper_bulb"),
+
+    JUMP_COPPER_GRATE("jump.copper_grate"),
+
     JUMP_CORAL("jump.coral"),
+
+    JUMP_DECORATED_POT("jump.decorated_pot"),
 
     JUMP_DEEPSLATE("jump.deepslate"),
 
@@ -1266,13 +1546,25 @@ public enum Sound {
 
     JUMP_DRIPSTONE_BLOCK("jump.dripstone_block"),
 
+    JUMP_FROG_SPAWN("jump.frog_spawn"),
+
+    JUMP_FROGLIGHT("jump.froglight"),
+
     JUMP_GRASS("jump.grass"),
 
     JUMP_GRAVEL("jump.gravel"),
 
     JUMP_HANGING_ROOTS("jump.hanging_roots"),
 
+    JUMP_HEAVY_CORE("jump.heavy_core"),
+
     JUMP_HONEY_BLOCK("jump.honey_block"),
+
+    JUMP_IRON("jump.iron"),
+
+    JUMP_LARGE_AMETHYST_BUD("jump.large_amethyst_bud"),
+
+    JUMP_MEDIUM_AMETHYST_BUD("jump.medium_amethyst_bud"),
 
     JUMP_MOSS("jump.moss"),
 
@@ -1284,23 +1576,39 @@ public enum Sound {
 
     JUMP_NETHER_WART("jump.nether_wart"),
 
+    JUMP_NETHER_WOOD("jump.nether_wood"),
+
     JUMP_NETHERITE("jump.netherite"),
 
     JUMP_NETHERRACK("jump.netherrack"),
 
     JUMP_NYLIUM("jump.nylium"),
 
+    JUMP_PINK_PETALS("jump.pink_petals"),
+
     JUMP_POINTED_DRIPSTONE("jump.pointed_dripstone"),
+
+    JUMP_POWDER_SNOW("jump.powder_snow"),
 
     JUMP_ROOTS("jump.roots"),
 
     JUMP_SAND("jump.sand"),
 
+    JUMP_SCULK("jump.sculk"),
+
+    JUMP_SCULK_CATALYST("jump.sculk_catalyst"),
+
     JUMP_SCULK_SENSOR("jump.sculk_sensor"),
+
+    JUMP_SCULK_SHRIEKER("jump.sculk_shrieker"),
+
+    JUMP_SCULK_VEIN("jump.sculk_vein"),
 
     JUMP_SHROOMLIGHT("jump.shroomlight"),
 
     JUMP_SLIME("jump.slime"),
+
+    JUMP_SMALL_AMETHYST_BUD("jump.small_amethyst_bud"),
 
     JUMP_SNOW("jump.snow"),
 
@@ -1308,19 +1616,37 @@ public enum Sound {
 
     JUMP_SOUL_SOIL("jump.soul_soil"),
 
+    JUMP_SPONGE("jump.sponge"),
+
     JUMP_SPORE_BLOSSOM("jump.spore_blossom"),
 
     JUMP_STEM("jump.stem"),
 
     JUMP_STONE("jump.stone"),
 
+    JUMP_SUSPICIOUS_GRAVEL("jump.suspicious_gravel"),
+
+    JUMP_SUSPICIOUS_SAND("jump.suspicious_sand"),
+
     JUMP_VINES("jump.vines"),
 
+    JUMP_WEB("jump.web"),
+
+    JUMP_WET_SPONGE("jump.wet_sponge"),
+
     JUMP_WOOD("jump.wood"),
+
+    LAND_AMETHYST_BLOCK("land.amethyst_block"),
+
+    LAND_AMETHYST_CLUSTER("land.amethyst_cluster"),
 
     LAND_ANCIENT_DEBRIS("land.ancient_debris"),
 
     LAND_AZALEA("land.azalea"),
+
+    LAND_AZALEA_LEAVES("land.azalea_leaves"),
+
+    LAND_BAMBOO_WOOD("land.bamboo_wood"),
 
     LAND_BASALT("land.basalt"),
 
@@ -1328,13 +1654,31 @@ public enum Sound {
 
     LAND_BONE_BLOCK("land.bone_block"),
 
+    LAND_CALCITE("land.calcite"),
+
+    LAND_CANDLE("land.candle"),
+
     LAND_CAVE_VINES("land.cave_vines"),
 
     LAND_CHAIN("land.chain"),
 
+    LAND_CHERRY_LEAVES("land.cherry_leaves"),
+
+    LAND_CHERRY_WOOD("land.cherry_wood"),
+
+    LAND_CHISELED_BOOKSHELF("land.chiseled_bookshelf"),
+
     LAND_CLOTH("land.cloth"),
 
+    LAND_COPPER("land.copper"),
+
+    LAND_COPPER_BULB("land.copper_bulb"),
+
+    LAND_COPPER_GRATE("land.copper_grate"),
+
     LAND_CORAL("land.coral"),
+
+    LAND_DECORATED_POT("land.decorated_pot"),
 
     LAND_DEEPSLATE("land.deepslate"),
 
@@ -1344,13 +1688,25 @@ public enum Sound {
 
     LAND_DRIPSTONE_BLOCK("land.dripstone_block"),
 
+    LAND_FROG_SPAWN("land.frog_spawn"),
+
+    LAND_FROGLIGHT("land.froglight"),
+
     LAND_GRASS("land.grass"),
 
     LAND_GRAVEL("land.gravel"),
 
     LAND_HANGING_ROOTS("land.hanging_roots"),
 
+    LAND_HEAVY_CORE("land.heavy_core"),
+
     LAND_HONEY_BLOCK("land.honey_block"),
+
+    LAND_IRON("land.iron"),
+
+    LAND_LARGE_AMETHYST_BUD("land.large_amethyst_bud"),
+
+    LAND_MEDIUM_AMETHYST_BUD("land.medium_amethyst_bud"),
 
     LAND_MOSS("land.moss"),
 
@@ -1362,23 +1718,39 @@ public enum Sound {
 
     LAND_NETHER_WART("land.nether_wart"),
 
+    LAND_NETHER_WOOD("land.nether_wood"),
+
     LAND_NETHERITE("land.netherite"),
 
     LAND_NETHERRACK("land.netherrack"),
 
     LAND_NYLIUM("land.nylium"),
 
+    LAND_PINK_PETALS("land.pink_petals"),
+
     LAND_POINTED_DRIPSTONE("land.pointed_dripstone"),
+
+    LAND_POWDER_SNOW("land.powder_snow"),
 
     LAND_ROOTS("land.roots"),
 
     LAND_SAND("land.sand"),
 
+    LAND_SCULK("land.sculk"),
+
+    LAND_SCULK_CATALYST("land.sculk_catalyst"),
+
     LAND_SCULK_SENSOR("land.sculk_sensor"),
+
+    LAND_SCULK_SHRIEKER("land.sculk_shrieker"),
+
+    LAND_SCULK_VEIN("land.sculk_vein"),
 
     LAND_SHROOMLIGHT("land.shroomlight"),
 
     LAND_SLIME("land.slime"),
+
+    LAND_SMALL_AMETHYST_BUD("land.small_amethyst_bud"),
 
     LAND_SNOW("land.snow"),
 
@@ -1386,13 +1758,23 @@ public enum Sound {
 
     LAND_SOUL_SOIL("land.soul_soil"),
 
+    LAND_SPONGE("land.sponge"),
+
     LAND_SPORE_BLOSSOM("land.spore_blossom"),
 
     LAND_STEM("land.stem"),
 
     LAND_STONE("land.stone"),
 
+    LAND_SUSPICIOUS_GRAVEL("land.suspicious_gravel"),
+
+    LAND_SUSPICIOUS_SAND("land.suspicious_sand"),
+
     LAND_VINES("land.vines"),
+
+    LAND_WEB("land.web"),
+
+    LAND_WET_SPONGE("land.wet_sponge"),
 
     LAND_WOOD("land.wood"),
 
@@ -1401,6 +1783,10 @@ public enum Sound {
     LEASHKNOT_BREAK("leashknot.break"),
 
     LEASHKNOT_PLACE("leashknot.place"),
+
+    LEASHKNOT_TIED("leashknot.tied"),
+
+    LEASHKNOT_UNTIED("leashknot.untied"),
 
     LIQUID_LAVA("liquid.lava"),
 
@@ -1682,6 +2068,8 @@ public enum Sound {
 
     MOB_CAT_STRAYMEOW("mob.cat.straymeow"),
 
+    MOB_CHICKEN_DEATH("mob.chicken.death"),
+
     MOB_CHICKEN_HURT("mob.chicken.hurt"),
 
     MOB_CHICKEN_PLOP("mob.chicken.plop"),
@@ -1689,6 +2077,12 @@ public enum Sound {
     MOB_CHICKEN_SAY("mob.chicken.say"),
 
     MOB_CHICKEN_STEP("mob.chicken.step"),
+
+    MOB_COD_DEATH("mob.cod.death"),
+
+    MOB_COD_FLOP("mob.cod.flop"),
+
+    MOB_COD_HURT("mob.cod.hurt"),
 
     MOB_COPPER_GOLEM_BECOMING_STATUE("mob.copper_golem.becoming_statue"),
 
@@ -1726,6 +2120,8 @@ public enum Sound {
 
     MOB_COPPER_GOLEM_WEATHERED_STEP("mob.copper_golem.weathered.step"),
 
+    MOB_COW_DEATH("mob.cow.death"),
+
     MOB_COW_HURT("mob.cow.hurt"),
 
     MOB_COW_MILK("mob.cow.milk"),
@@ -1758,6 +2154,8 @@ public enum Sound {
 
     MOB_CREEPER_DEATH("mob.creeper.death"),
 
+    MOB_CREEPER_FUSE("mob.creeper.fuse"),
+
     MOB_CREEPER_SAY("mob.creeper.say"),
 
     MOB_DOLPHIN_ATTACK("mob.dolphin.attack"),
@@ -1782,6 +2180,8 @@ public enum Sound {
 
     MOB_DOLPHIN_SWIM("mob.dolphin.swim"),
 
+    MOB_DROWNED_CONVERTED_TO_ZOMBIE("mob.drowned.converted_to_zombie"),
+
     MOB_DROWNED_DEATH("mob.drowned.death"),
 
     MOB_DROWNED_DEATH_WATER("mob.drowned.death_water"),
@@ -1804,6 +2204,8 @@ public enum Sound {
 
     MOB_ELDERGUARDIAN_DEATH("mob.elderguardian.death"),
 
+    MOB_ELDERGUARDIAN_FLOP("mob.elderguardian.flop"),
+
     MOB_ELDERGUARDIAN_HIT("mob.elderguardian.hit"),
 
     MOB_ELDERGUARDIAN_IDLE("mob.elderguardian.idle"),
@@ -1815,6 +2217,8 @@ public enum Sound {
     MOB_ENDERDRAGON_GROWL("mob.enderdragon.growl"),
 
     MOB_ENDERDRAGON_HIT("mob.enderdragon.hit"),
+
+    MOB_ENDERMAN_PORTAL("mob.enderman.portal"),
 
     MOB_ENDERMEN_DEATH("mob.endermen.death"),
 
@@ -1862,6 +2266,8 @@ public enum Sound {
 
     MOB_FISH_STEP("mob.fish.step"),
 
+    MOB_FISHING_BOBBER_SPLASH("mob.fishing_bobber.splash"),
+
     MOB_FOX_AGGRO("mob.fox.aggro"),
 
     MOB_FOX_AMBIENT("mob.fox.ambient"),
@@ -1897,6 +2303,18 @@ public enum Sound {
     MOB_FROG_STEP("mob.frog.step"),
 
     MOB_FROG_TONGUE("mob.frog.tongue"),
+
+    MOB_FROSTBITE_AMBIENT("mob.frostbite.ambient"),
+
+    MOB_FROSTBITE_CONVERTED_TO_ZOMBIE("mob.frostbite.converted_to_zombie"),
+
+    MOB_FROSTBITE_DEATH("mob.frostbite.death"),
+
+    MOB_FROSTBITE_HURT("mob.frostbite.hurt"),
+
+    MOB_FROSTBITE_SHOOT("mob.frostbite.shoot"),
+
+    MOB_FROSTBITE_STEP("mob.frostbite.step"),
 
     MOB_GHAST_AFFECTIONATE_SCREAM("mob.ghast.affectionate_scream"),
 
@@ -2020,6 +2438,8 @@ public enum Sound {
 
     MOB_HORSE_DONKEY_IDLE("mob.horse.donkey.idle"),
 
+    MOB_HORSE_DONKEY_JUMP("mob.horse.donkey.jump"),
+
     MOB_HORSE_EAT("mob.horse.eat"),
 
     MOB_HORSE_GALLOP("mob.horse.gallop"),
@@ -2035,6 +2455,16 @@ public enum Sound {
     MOB_HORSE_LAND("mob.horse.land"),
 
     MOB_HORSE_LEATHER("mob.horse.leather"),
+
+    MOB_HORSE_MULE_ANGRY("mob.horse.mule.angry"),
+
+    MOB_HORSE_MULE_DEATH("mob.horse.mule.death"),
+
+    MOB_HORSE_MULE_HURT("mob.horse.mule.hurt"),
+
+    MOB_HORSE_MULE_IDLE("mob.horse.mule.idle"),
+
+    MOB_HORSE_MULE_JUMP("mob.horse.mule.jump"),
 
     MOB_HORSE_SKELETON_DEATH("mob.horse.skeleton.death"),
 
@@ -2085,6 +2515,8 @@ public enum Sound {
     MOB_IMITATE_ENDERMITE("mob.imitate.endermite"),
 
     MOB_IMITATE_EVOCATION_ILLAGER("mob.imitate.evocation_illager"),
+
+    MOB_IMITATE_FROSTBITE("mob.imitate.frostbite"),
 
     MOB_IMITATE_GHAST("mob.imitate.ghast"),
 
@@ -2302,6 +2734,8 @@ public enum Sound {
 
     MOB_PIG_EAT("mob.pig.eat"),
 
+    MOB_PIG_HURT("mob.pig.hurt"),
+
     MOB_PIG_SAY("mob.pig.say"),
 
     MOB_PIG_STEP("mob.pig.step"),
@@ -2364,6 +2798,12 @@ public enum Sound {
 
     MOB_POLARBEAR_BABY_IDLE("mob.polarbear_baby.idle"),
 
+    MOB_PUFFER_FISH_DEATH("mob.puffer_fish.death"),
+
+    MOB_PUFFER_FISH_FLOP("mob.puffer_fish.flop"),
+
+    MOB_PUFFER_FISH_HURT("mob.puffer_fish.hurt"),
+
     MOB_RABBIT_DEATH("mob.rabbit.death"),
 
     MOB_RABBIT_HOP("mob.rabbit.hop"),
@@ -2397,6 +2837,16 @@ public enum Sound {
     MOB_ROYAL_CAT_HURT("mob.royal_cat.hurt"),
 
     MOB_ROYAL_CAT_PURREOW("mob.royal_cat.purreow"),
+
+    MOB_SALMON_DEATH("mob.salmon.death"),
+
+    MOB_SALMON_FLOP("mob.salmon.flop"),
+
+    MOB_SALMON_HURT("mob.salmon.hurt"),
+
+    MOB_SHEEP_DEATH("mob.sheep.death"),
+
+    MOB_SHEEP_HURT("mob.sheep.hurt"),
 
     MOB_SHEEP_SAY("mob.sheep.say"),
 
@@ -2598,7 +3048,15 @@ public enum Sound {
 
     MOB_TADPOLE_DEATH("mob.tadpole.death"),
 
+    MOB_TADPOLE_FLOP("mob.tadpole.flop"),
+
     MOB_TADPOLE_HURT("mob.tadpole.hurt"),
+
+    MOB_TROPICAL_FISH_DEATH("mob.tropical_fish.death"),
+
+    MOB_TROPICAL_FISH_FLOP("mob.tropical_fish.flop"),
+
+    MOB_TROPICAL_FISH_HURT("mob.tropical_fish.hurt"),
 
     MOB_TURTLE_AMBIENT("mob.turtle.ambient"),
 
@@ -2637,6 +3095,32 @@ public enum Sound {
     MOB_VILLAGER_IDLE("mob.villager.idle"),
 
     MOB_VILLAGER_NO("mob.villager.no"),
+
+    MOB_VILLAGER_WORK_ARMORER("mob.villager.work_armorer"),
+
+    MOB_VILLAGER_WORK_BUTCHER("mob.villager.work_butcher"),
+
+    MOB_VILLAGER_WORK_CARTOGRAPHER("mob.villager.work_cartographer"),
+
+    MOB_VILLAGER_WORK_CLERIC("mob.villager.work_cleric"),
+
+    MOB_VILLAGER_WORK_FARMER("mob.villager.work_farmer"),
+
+    MOB_VILLAGER_WORK_FISHERMAN("mob.villager.work_fisherman"),
+
+    MOB_VILLAGER_WORK_FLETCHER("mob.villager.work_fletcher"),
+
+    MOB_VILLAGER_WORK_LEATHERWORKER("mob.villager.work_leatherworker"),
+
+    MOB_VILLAGER_WORK_LIBRARIAN("mob.villager.work_librarian"),
+
+    MOB_VILLAGER_WORK_MASON("mob.villager.work_mason"),
+
+    MOB_VILLAGER_WORK_SHEPHERD("mob.villager.work_shepherd"),
+
+    MOB_VILLAGER_WORK_TOOLSMITH("mob.villager.work_toolsmith"),
+
+    MOB_VILLAGER_WORK_WEAPONSMITH("mob.villager.work_weaponsmith"),
 
     MOB_VILLAGER_YES("mob.villager.yes"),
 
@@ -2832,7 +3316,11 @@ public enum Sound {
 
     MOB_ZOGLIN_STEP("mob.zoglin.step"),
 
+    MOB_ZOMBIE_CONVERTED_TO_FROSTBITE("mob.zombie.converted_to_frostbite"),
+
     MOB_ZOMBIE_DEATH("mob.zombie.death"),
+
+    MOB_ZOMBIE_DESTROY_EGG("mob.zombie.destroy_egg"),
 
     MOB_ZOMBIE_HURT("mob.zombie.hurt"),
 
@@ -3198,6 +3686,8 @@ public enum Sound {
 
     PLACE_SHROOMLIGHT("place.shroomlight"),
 
+    PLACE_SLIME("place.slime"),
+
     PLACE_SLIME_BIG("place.slime.big"),
 
     PLACE_SMALL_AMETHYST_BUD("place.small_amethyst_bud"),
@@ -3343,6 +3833,8 @@ public enum Sound {
     RECORD_CREATOR_MUSIC_BOX("record.creator_music_box"),
 
     RECORD_FAR("record.far"),
+
+    RECORD_FLURRY("record.flurry"),
 
     RECORD_LAVA_CHICKEN("record.lava_chicken"),
 
@@ -3568,6 +4060,10 @@ public enum Sound {
 
     TRIAL_SPAWNER_HIT("trial_spawner.hit"),
 
+    TRIAL_SPAWNER_JUMP("trial_spawner.jump"),
+
+    TRIAL_SPAWNER_LAND("trial_spawner.land"),
+
     TRIAL_SPAWNER_OPEN_SHUTTER("trial_spawner.open_shutter"),
 
     TRIAL_SPAWNER_PLACE("trial_spawner.place"),
@@ -3693,6 +4189,10 @@ public enum Sound {
     VAULT_INSERT_ITEM("vault.insert_item"),
 
     VAULT_INSERT_ITEM_FAIL("vault.insert_item_fail"),
+
+    VAULT_JUMP("vault.jump"),
+
+    VAULT_LAND("vault.land"),
 
     VAULT_OPEN_SHUTTER("vault.open_shutter"),
 
