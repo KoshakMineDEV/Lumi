@@ -4,6 +4,8 @@ import cn.nukkit.Player;
 import cn.nukkit.Server;
 import cn.nukkit.block.Block;
 import cn.nukkit.block.BlockCactus;
+import cn.nukkit.block.BlockFire;
+import cn.nukkit.block.BlockLava;
 import cn.nukkit.block.BlockMagma;
 import cn.nukkit.entity.data.attribute.EntityMovementSpeedModifier;
 import cn.nukkit.entity.effect.EffectType;
@@ -118,7 +120,7 @@ public abstract class EntityLiving extends Entity implements EntityDamageable {
 
     @Override
     public boolean canBeAffected(EffectType type) {
-        return true;
+        return !EffectType.FREEZING.equals(type) || !(this instanceof EntitySmite);
     }
 
     @Override
@@ -307,6 +309,37 @@ public abstract class EntityLiving extends Entity implements EntityDamageable {
         }
     }
 
+    protected boolean shouldFreezeFromEffect() {
+        if (!this.hasEffect(EffectType.FREEZING) || this instanceof EntitySmite || this.isOnFire()) {
+            return false;
+        }
+        for (Block block : this.getCollisionBlocks()) {
+            if (block instanceof BlockFire || block instanceof BlockLava) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean tickFreezingEffect(int tickDiff) {
+        boolean freezing = this.shouldFreezeFromEffect();
+        int current = this.getFreezingTicks();
+        if (!freezing && current == 0) {
+            return false;
+        }
+        int elapsed = Math.max(1, tickDiff);
+        int target = freezing ? (int) Math.min(140L, (long) current + elapsed)
+                : (int) Math.max(0L, current - 2L * elapsed);
+        if (target != current) {
+            this.setFreezingTicks(target);
+        }
+        if (target == 140 && this.age % 40 < elapsed
+                && this.level.getGameRules().getBoolean(GameRule.FREEZE_DAMAGE)) {
+            this.attack(new EntityDamageEvent(this, DamageCause.FREEZING, this.getFrostbiteInjury()));
+        }
+        return true;
+    }
+
     @Override
     public boolean entityBaseTick(int tickDiff) {
         boolean inWater = this.isSubmerged();
@@ -342,6 +375,9 @@ public abstract class EntityLiving extends Entity implements EntityDamageable {
         boolean hasUpdate = super.entityBaseTick(tickDiff);
 
         if (this.isAlive()) {
+            if (!this.isPlayer) {
+                hasUpdate |= this.tickFreezingEffect(tickDiff);
+            }
             if (this.isInsideOfSolid()) {
                 hasUpdate = true;
                 this.attack(new EntityDamageEvent(this, DamageCause.SUFFOCATION, 1));

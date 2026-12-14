@@ -34,6 +34,7 @@ public class BiomeDefinitionListPacket extends DataPacket {
     private static final BatchPacket CACHED_PACKET_827;
     private static final BatchPacket CACHED_PACKET_844;
     private static final BatchPacket CACHED_PACKET;
+    private static final BatchPacket CACHED_PACKET_2259;
 
     private static final byte[] TAG_544;
     private static final byte[] TAG_786;
@@ -103,9 +104,23 @@ public class BiomeDefinitionListPacket extends DataPacket {
         } catch (Exception e) {
             throw new AssertionError("Error whilst loading biome definitions 844", e);
         }
+        try {
+            BiomeDefinitionListPacket pk = new BiomeDefinitionListPacket();
+            pk.biomeDefinitions = new GsonBuilder().registerTypeAdapter(Color.class, new ColorTypeAdapter()).create()
+                    .fromJson(Utils.loadJsonResource("gamedata/biome/definitions/stripped_biome_definitions_2259.json"),
+                            new TypeToken<LinkedHashMap<String, BiomeDefinitionData>>() {}.getType());
+            pk.protocol = ProtocolInfo.v1_26_70;
+            pk.tryEncode();
+            CACHED_PACKET_2259 = pk.compress(Deflater.BEST_COMPRESSION);
+        } catch (Exception e) {
+            throw new AssertionError("Error whilst loading biome definitions 2259", e);
+        }
     }
 
     public static BatchPacket getCachedPacket(int protocol) {
+        if (protocol >= ProtocolInfo.v1_26_70) {
+            return CACHED_PACKET_2259;
+        }
         if (protocol >= ProtocolInfo.v1_21_130) {
             return CACHED_PACKET;
         } else if (protocol >= ProtocolInfo.v1_21_110_26) {

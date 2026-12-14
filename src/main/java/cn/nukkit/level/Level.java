@@ -156,6 +156,7 @@ public class Level implements ChunkManager, Metadatable {
         RANDOM_TICK_BLOCKS.add(Block.GLOWING_REDSTONE_ORE);
         RANDOM_TICK_BLOCKS.add(Block.COCOA_BLOCK);
         RANDOM_TICK_BLOCKS.add(Block.ICE_FROSTED);
+        RANDOM_TICK_BLOCKS.add(Block.ICICLE);
         RANDOM_TICK_BLOCKS.add(Block.VINE);
         RANDOM_TICK_BLOCKS.add(Block.WATER);
         RANDOM_TICK_BLOCKS.add(Block.STILL_WATER);
@@ -5100,6 +5101,9 @@ public class Level implements ChunkManager, Metadatable {
     }
 
     private int getChunkProtocol(int protocol) {
+        if (protocol >= ProtocolInfo.v1_26_70) {
+            return ProtocolInfo.v1_26_70;
+        }
         if (protocol >= ProtocolInfo.v1_26_60) {
             return ProtocolInfo.v1_26_60;
         } else if (protocol >= ProtocolInfo.v1_26_50) {
@@ -5188,7 +5192,8 @@ public class Level implements ChunkManager, Metadatable {
         if (chunk == ProtocolInfo.v1_26_30) return player >= ProtocolInfo.v1_26_30 && player < ProtocolInfo.v1_26_40;
         if (chunk == ProtocolInfo.v1_26_40) return player >= ProtocolInfo.v1_26_40 && player < ProtocolInfo.v1_26_50;
         if (chunk == ProtocolInfo.v1_26_50) return player >= ProtocolInfo.v1_26_50 && player < ProtocolInfo.v1_26_60;
-        if (chunk == ProtocolInfo.v1_26_60) return player >= ProtocolInfo.v1_26_60;
+        if (chunk == ProtocolInfo.v1_26_60) return player >= ProtocolInfo.v1_26_60 && player < ProtocolInfo.v1_26_70;
+        if (chunk == ProtocolInfo.v1_26_70) return player >= ProtocolInfo.v1_26_70;
         return false; //TODO Multiversion  Remember to update when block palette changes
     }
 

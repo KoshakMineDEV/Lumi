@@ -92,7 +92,8 @@ public class AddPlayerPacket extends DataPacket {
         }
 
         if (protocol >= ProtocolInfo.v1_26_60) {
-            this.putOptionalNull(this.passengerOfBlockArguments, PassengerOfBlockArguments::put);
+            this.putOptionalNull(this.passengerOfBlockArguments,
+                    (stream, args) -> PassengerOfBlockArguments.put(stream, args, this.protocol));
         }
         this.putString(deviceId);
         this.putLInt(buildPlatform);

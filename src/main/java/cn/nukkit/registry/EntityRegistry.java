@@ -14,6 +14,7 @@ import cn.nukkit.nbt.NBTIO;
 import cn.nukkit.nbt.tag.CompoundTag;
 import cn.nukkit.nbt.tag.ListTag;
 import cn.nukkit.network.protocol.AvailableEntityIdentifiersPacket;
+import cn.nukkit.network.protocol.ProtocolInfo;
 import cn.nukkit.utils.Identifier;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
@@ -249,38 +250,30 @@ public class EntityRegistry implements IRegistry<String, Class<? extends Entity>
     }
 
     public byte[] getNetworkIdentifiersCache(int protocol) {
-        if (protocol >= 898) {
-            return NETWORK_IDENTIFIER_CACHED.get(898);
-        } else {
-            return NETWORK_IDENTIFIER_CACHED.get(582);
+        if (protocol >= ProtocolInfo.v1_26_70) {
+            return NETWORK_IDENTIFIER_CACHED.get(ProtocolInfo.v1_26_70);
         }
+        return NETWORK_IDENTIFIER_CACHED.get(protocol >= ProtocolInfo.v1_21_130 ? 898 : 582);
     }
 
     @ApiStatus.Internal
     public void buildNetworkIdentifiersCache() {
-        //582
+        buildNetworkIdentifiersCache(582, AvailableEntityIdentifiersPacket.TAG);
+        buildNetworkIdentifiersCache(ProtocolInfo.v1_21_130, AvailableEntityIdentifiersPacket.TAG_898);
+        buildNetworkIdentifiersCache(ProtocolInfo.v1_26_70, AvailableEntityIdentifiersPacket.TAG_2259);
+    }
+
+    private void buildNetworkIdentifiersCache(int protocol, byte[] vanillaIdentifiers) {
         try {
-            CompoundTag compoundTag = (CompoundTag) NBTIO.readNetwork(new ByteArrayInputStream(AvailableEntityIdentifiersPacket.TAG));
+            CompoundTag compoundTag = (CompoundTag) NBTIO.readNetwork(new ByteArrayInputStream(vanillaIdentifiers));
             ListTag<CompoundTag> listTag = compoundTag.getList("idlist", CompoundTag.class);
             for (EntityDefinition entityDefinition : IDENTIFIER_TO_CUSTOM_ENTITY_DEFINITION.values()) {
                 listTag.add(entityDefinition.getNetworkTag());
             }
             compoundTag.putList(listTag);
-            NETWORK_IDENTIFIER_CACHED.put(582, NBTIO.writeNetwork(compoundTag));
+            NETWORK_IDENTIFIER_CACHED.put(protocol, NBTIO.writeNetwork(compoundTag));
         } catch (Exception e) {
-            throw new RuntimeException("Unable to init entityIdentifiers", e);
-        }
-        //898
-        try {
-            CompoundTag compoundTag = (CompoundTag) NBTIO.readNetwork(new ByteArrayInputStream(AvailableEntityIdentifiersPacket.TAG_898));
-            ListTag<CompoundTag> listTag = compoundTag.getList("idlist", CompoundTag.class);
-            for (EntityDefinition entityDefinition : IDENTIFIER_TO_CUSTOM_ENTITY_DEFINITION.values()) {
-                listTag.add(entityDefinition.getNetworkTag());
-            }
-            compoundTag.putList(listTag);
-            NETWORK_IDENTIFIER_CACHED.put(898, NBTIO.writeNetwork(compoundTag));
-        } catch (Exception e) {
-            throw new RuntimeException("Unable to init entityIdentifiers", e);
+            throw new RuntimeException("Unable to init entity identifiers for protocol " + protocol, e);
         }
     }
 

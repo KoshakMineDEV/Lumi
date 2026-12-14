@@ -1,5 +1,7 @@
 package cn.nukkit.network.protocol.types;
 
+import cn.nukkit.network.protocol.ProtocolInfo;
+
 public enum AuthInputAction {
     ASCEND,
     DESCEND,
@@ -153,13 +155,21 @@ public enum AuthInputAction {
     /**
      * @since v2168 1.26.40
      */
-    INTERNAL_UPDATE
-    ;
+    INTERNAL_UPDATE,
+    SWAP_OFFHAND;
 
     private static final AuthInputAction[] VALUES = values();
 
     public static AuthInputAction from(int id) {
         return VALUES[id];
+    }
+
+    public static AuthInputAction from(int id, int protocol) {
+        AuthInputAction action = from(id);
+        if (action == SWAP_OFFHAND) {
+            return null;
+        }
+        return action == INTERNAL_UPDATE && protocol >= ProtocolInfo.v1_26_70 ? SWAP_OFFHAND : action;
     }
 
     public static int size() {

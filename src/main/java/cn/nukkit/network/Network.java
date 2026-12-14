@@ -586,6 +586,8 @@ public class Network {
                 .registerPacket(ProtocolInfo.SET_MOVEMENT_AUTHORITY_PACKET, SetMovementAuthorityPacket.class, SetMovementAuthorityPacket::new)
                 .registerPacket(ProtocolInfo.CAMERA_AIM_ASSIST_PRESETS_PACKET, CameraAimAssistPresetsPacket.class, CameraAimAssistPresetsPacket::new)
                 .registerPacket(ProtocolInfo.SERVER_SCRIPT_DEBUG_DRAWER_PACKET, ServerScriptDebugDrawerPacket.class, ServerScriptDebugDrawerPacket::new)
+                .registerPacket(ProtocolInfo.CLIENTBOUND_DATA_STORE_PACKET, ClientboundDataStorePacket.class, ClientboundDataStorePacket::new)
+                .registerPacket(ProtocolInfo.SERVERBOUND_DATA_STORE_PACKET, ServerboundDataStorePacket.class, ServerboundDataStorePacket::new)
                 .registerPacket(ProtocolInfo.CLIENTBOUND_DATA_DRIVEN_UI_SHOW_SCREEN_PACKET, ClientboundDataDrivenUIShowScreenPacket.class, ClientboundDataDrivenUIShowScreenPacket::new)
                 .registerPacket(ProtocolInfo.CLIENTBOUND_DATA_DRIVEN_UI_CLOSE_ALL_SCREENS_PACKET, ClientboundDataDrivenUICloseAllScreensPacket.class, ClientboundDataDrivenUICloseAllScreensPacket::new)
                 .registerPacket(ProtocolInfo.CLIENTBOUND_DATA_DRIVEN_UI_RELOAD_PACKET, ClientboundDataDrivenUIReloadPacket.class, ClientboundDataDrivenUIReloadPacket::new)
@@ -616,6 +618,14 @@ public class Network {
                 .registerPacket(ProtocolInfo.SERVERBOUND_CURSOR_ITEM_DRAG_PACKET, ServerboundCursorItemDragPacket.class, ServerboundCursorItemDragPacket::new)
                 .registerPacket(ProtocolInfo.CLIENTBOUND_PLAY_AUDIO_CONTENT_PACKET, ClientboundPlayAudioContentPacket.class, ClientboundPlayAudioContentPacket::new)
                 .registerPacket(ProtocolInfo.SERVERBOUND_REGISTER_AUDIO_CONTENT_PACKET, ServerboundRegisterAudioContentPacket.class, ServerboundRegisterAudioContentPacket::new)
+                // v2259 packets
+                .registerPacket(ProtocolInfo.CHAT_PACKET, ChatPacket.class, ChatPacket::new)
+                .registerPacket(ProtocolInfo.SERVERBOUND_REQUEST_ONLINE_MUSIC_PLAYBACK_PACKET, ServerboundRequestOnlineMusicPlaybackPacket.class, ServerboundRequestOnlineMusicPlaybackPacket::new)
+                .registerPacket(ProtocolInfo.CLIENTBOUND_ONLINE_MUSIC_PLAYBACK_RESPONSE_PACKET, ClientboundOnlineMusicPlaybackResponsePacket.class, ClientboundOnlineMusicPlaybackResponsePacket::new)
+                .registerPacket(ProtocolInfo.PLAYER_TOGGLE_ARMOR_VISIBILITY_REQUEST_PACKET, PlayerToggleArmorVisibilityRequestPacket.class, PlayerToggleArmorVisibilityRequestPacket::new)
+                .registerPacket(ProtocolInfo.CLIENTBOUND_MUSIC_PLAYBACK_FAILURE_PACKET, ClientboundMusicPlaybackFailurePacket.class, ClientboundMusicPlaybackFailurePacket::new)
+                .registerPacket(ProtocolInfo.VIRTUAL_CONTAINER_OPEN_PACKET, VirtualContainerOpenPacket.class, VirtualContainerOpenPacket::new)
+                .registerPacket(ProtocolInfo.VIRTUAL_CONTAINER_CLOSE_PACKET, VirtualContainerClosePacket.class, VirtualContainerClosePacket::new)
                 .build();
 
         this.packetPoolCurrent = this.packetPool.toBuilder()

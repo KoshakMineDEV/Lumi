@@ -1,5 +1,7 @@
 package cn.nukkit.network.protocol.types.inventory;
 
+import cn.nukkit.network.protocol.ProtocolInfo;
+
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
 
 public enum ContainerSlotType {
@@ -86,14 +88,19 @@ public enum ContainerSlotType {
     RESERVED_CONTAINER_A(67),
     RESERVED_CONTAINER_B(68),
     RESERVED_CONTAINER_C(69),
-    RESERVED_CONTAINER_D(70);
+    RESERVED_CONTAINER_D(70),
+    DISC_PRESS_BLOCK_CONTAINER(67),
+    DISC_PRESS_DYE_CONTAINER(68),
+    DISC_PRESS_DISC_CONTAINER(69),
+    DISC_PRESS_RESULT_PREVIEW_CONTAINER(70),
+    VIRTUAL_CONTAINER(71);
 
     private final int id;
     private static final Int2ObjectArrayMap<ContainerSlotType> VALUES = new Int2ObjectArrayMap<>();
 
     static {
         for (var v : values()) {
-            VALUES.put(v.getId(), v);
+            VALUES.putIfAbsent(v.getId(), v);
         }
     }
 
@@ -108,5 +115,18 @@ public enum ContainerSlotType {
 
     public static ContainerSlotType fromId(int id) {
         return VALUES.get(id);
+    }
+
+    public static ContainerSlotType fromId(int id, int protocol) {
+        if (protocol >= ProtocolInfo.v1_26_70) {
+            return switch (id) {
+                case 67 -> DISC_PRESS_BLOCK_CONTAINER;
+                case 68 -> DISC_PRESS_DYE_CONTAINER;
+                case 69 -> DISC_PRESS_DISC_CONTAINER;
+                case 70 -> DISC_PRESS_RESULT_PREVIEW_CONTAINER;
+                default -> fromId(id);
+            };
+        }
+        return id < VIRTUAL_CONTAINER.id ? fromId(id) : null;
     }
 }

@@ -214,6 +214,10 @@ public record PotionEffects(Function<Boolean, List<Effect>> supplier) {
                     .setAmplifier(3)
     ));
 
+    public static final PotionEffects FREEZING = new PotionEffects(splash -> List.of(new EffectFreezing().setDuration(900)));
+
+    public static final PotionEffects FREEZING_LONG = new PotionEffects(splash -> List.of(new EffectFreezing().setDuration(1800)));
+
     public List<Effect> getEffects(boolean splash) {
         return supplier.apply(splash);
     }

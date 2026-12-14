@@ -72,7 +72,7 @@ Use the repository root for Gradle commands. On Unix, use `./gradlew` in place o
 
 ## Protocol and Transport
 
-- Keep Lumi's integer protocol model. The supported stable range starts at 1.20.0 and reaches 1.26.60 in this branch. Use `ProtocolInfo.CURRENT_PROTOCOL`, `SUPPORTED_PROTOCOLS`, and `LoginProcessor` for exact accepted versions, including previews and configured bounds.
+- Keep Lumi's integer protocol model. The supported stable range starts at 1.20.0 and reaches 1.26.70 in this branch. Use `ProtocolInfo.CURRENT_PROTOCOL`, `SUPPORTED_PROTOCOLS`, and `LoginProcessor` for exact accepted versions, including previews and configured bounds.
 - Check packet ID and registration in `Network` and `PacketPool`, wire order, field widths, signedness, optional flags, and version gates. Check inbound dispatch in `DataPacketManager` and processor `isSupported()`. Validate client-supplied sizes, indexes, coordinates, and actions before mutating state.
 - Reuse `BinaryStream`, `Binary`, and the existing NBT helpers for packet codecs. Preserve buffer reuse, per-protocol batching, downgrade mappings, cache groups, and transport buffer ownership. Keep a transport's own Netty buffers where it needs them.
 - Both RakNet and NetherNet are present. Trace shared code through `NetworkPlayerSession` and the relevant interface and session. For NetherNet, check `network.nethernet`, `general.server-udp-ports`, signaling, WebRTC media, identity binding, compression negotiation, and shutdown. Verify native packaging with the shaded JAR when changing transport dependencies.

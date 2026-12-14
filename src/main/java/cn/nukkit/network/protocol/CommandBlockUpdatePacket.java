@@ -26,6 +26,10 @@ public class CommandBlockUpdatePacket extends DataPacket {
     public boolean shouldTrackOutput;
     public int tickDelay;
     public boolean executingOnFirstTick;
+    /**
+     * @since v2259 1.26.70
+     */
+    public boolean lastOutputIsRawMessage;
 
     @Override
     public byte pid() {
@@ -55,6 +59,7 @@ public class CommandBlockUpdatePacket extends DataPacket {
         this.shouldTrackOutput = this.getBoolean();
         this.tickDelay = this.getLInt();
         this.executingOnFirstTick = this.getBoolean();
+        this.lastOutputIsRawMessage = this.protocol >= ProtocolInfo.v1_26_70 && this.getBoolean();
     }
 
     @Override
@@ -78,5 +83,8 @@ public class CommandBlockUpdatePacket extends DataPacket {
         this.putBoolean(this.shouldTrackOutput);
         this.putLInt(this.tickDelay);
         this.putBoolean(this.executingOnFirstTick);
+        if (this.protocol >= ProtocolInfo.v1_26_70) {
+            this.putBoolean(this.lastOutputIsRawMessage);
+        }
     }
 }

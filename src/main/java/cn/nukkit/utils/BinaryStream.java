@@ -227,6 +227,14 @@ public class BinaryStream {
         this.put(Binary.writeFloat(v));
     }
 
+    public double getLDouble() {
+        return Double.longBitsToDouble(this.getLLong());
+    }
+
+    public void putLDouble(double value) {
+        this.putLLong(Double.doubleToRawLongBits(value));
+    }
+
     public float getLFloat() {
         return getLFloat(-1);
     }
@@ -1912,7 +1920,7 @@ public class BinaryStream {
     }
 
     private ItemStackRequestSlotData readStackRequestSlotInfo(int protocol) {
-        ContainerSlotType container = ContainerSlotType.fromId(getByte());
+        ContainerSlotType container = ContainerSlotType.fromId(getByte(), protocol);
         Integer dynamicId = null;
         if (protocol >= ProtocolInfo.v1_21_30) {
             dynamicId = getBoolean() ? getLInt() : null;

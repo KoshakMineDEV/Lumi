@@ -1219,6 +1219,37 @@ public class BlockRegistry implements IRegistry<Integer, Block, Class<? extends 
         register(MAGENTA_CONCRETE_DOUBLE_SLAB, BlockConcreteDoubleSlabMagenta.class); //1500
         register(PINK_CONCRETE_DOUBLE_SLAB, BlockConcreteDoubleSlabPink.class); //1501
 
+        register(ICICLE, BlockIcicle.class); //1502
+        register(ICE_CRYSTAL, BlockIceCrystal.class); //1503
+        register(BRITTLE_ICE, BlockBrittleIce.class); //1504
+        register(PACKED_ICE_BRICKS, BlockPackedIceBricks.class); //1505
+        register(PACKED_ICE_BRICK_SLAB, BlockPackedIceBrickSlab.class); //1511
+        register(PACKED_ICE_BRICK_STAIRS, BlockPackedIceBrickStairs.class); //1512
+        register(CHISELED_PACKED_ICE, BlockChiseledPackedIce.class); //1513
+        register(PACKED_ICE_BRICK_WALL, BlockPackedIceBrickWall.class); //1514
+        register(PACKED_ICE_BRICK_DOUBLE_SLAB, BlockPackedIceBrickDoubleSlab.class); //1515
+        register(SNOW_BRICKS, BlockSnowBricks.class); //1516
+        register(SNOW_BRICK_STAIRS, BlockSnowBrickStairs.class); //1517
+        register(SNOW_BRICK_SLAB, BlockSnowBrickSlab.class); //1518
+        register(SNOW_BRICK_DOUBLE_SLAB, BlockSnowBrickDoubleSlab.class); //1519
+        register(SNOW_BRICK_WALL, BlockSnowBrickWall.class); //1520
+        register(CALCITE_STAIRS, BlockCalciteStairs.class); //1521
+        register(CALCITE_SLAB, BlockCalciteSlab.class); //1522
+        register(CALCITE_DOUBLE_SLAB, BlockCalciteDoubleSlab.class); //1523
+        register(CALCITE_WALL, BlockCalciteWall.class); //1524
+        register(CALCITE_PILLAR, BlockCalcitePillar.class); //1525
+        register(POLISHED_CALCITE_STAIRS, BlockPolishedCalciteStairs.class); //1526
+        register(POLISHED_CALCITE_SLAB, BlockPolishedCalciteSlab.class); //1527
+        register(POLISHED_CALCITE_DOUBLE_SLAB, BlockPolishedCalciteDoubleSlab.class); //1528
+        register(POLISHED_CALCITE_WALL, BlockPolishedCalciteWall.class); //1529
+        register(POLISHED_CALCITE, BlockPolishedCalcite.class); //1530
+        register(POLISHED_CALCITE_BRICK_STAIRS, BlockPolishedCalciteBrickStairs.class); //1531
+        register(POLISHED_CALCITE_BRICK_SLAB, BlockPolishedCalciteBrickSlab.class); //1532
+        register(POLISHED_CALCITE_BRICK_DOUBLE_SLAB, BlockPolishedCalciteBrickDoubleSlab.class); //1533
+        register(POLISHED_CALCITE_BRICK_WALL, BlockPolishedCalciteBrickWall.class); //1534
+        register(POLISHED_CALCITE_BRICKS, BlockPolishedCalciteBricks.class); //1535
+        register(CHISELED_SOULSHALE, BlockChiseledSoulshale.class); //1536
+
         int[] maxMeta = loadMaxMeta();
         IntStream idStream = IntStream.range(0, Block.MAX_BLOCK_ID);
         idStream.parallel().forEach(id -> {
