@@ -115,8 +115,7 @@ public class EntityItem extends Entity {
             return;
         }
 
-        this.item = NBTIO.getItemHelper(this.namedTag.getCompound("Item"));
-
+        this.item = NBTIO.getItemHelper(this.namedTag.getCompound("Item")).autoAssignStackNetworkId();
 
         if (item.isLavaResistant()) {
             this.fireProof = true;

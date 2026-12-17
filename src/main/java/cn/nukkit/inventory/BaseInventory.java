@@ -107,12 +107,23 @@ public abstract class BaseInventory implements Inventory {
 
     @Override
     public Item getItem(int index) {
-        return this.slots.containsKey(index) ? this.slots.get(index).clone() : new ItemBlock(Block.get(BlockID.AIR), null, 0);
+        Item item = this.getStoredItem(index);
+        return item != null ? item.clone() : new ItemBlock(Block.get(BlockID.AIR), null, 0);
     }
 
     @Override
     public Item getItemFast(int index) {
-        return this.slots.getOrDefault(index, air);
+        Item item = this.getStoredItem(index);
+        return item != null ? item : air;
+    }
+
+    private Item getStoredItem(int index) {
+        Item item = this.slots.get(index);
+        // Direct writes to slots bypass copyStackForSlot. Assign the ID before cloning.
+        if (item != null && item.getStackNetId() == 0 && !item.isNull()) {
+            item.autoAssignStackNetworkId();
+        }
+        return item;
     }
 
     @Override

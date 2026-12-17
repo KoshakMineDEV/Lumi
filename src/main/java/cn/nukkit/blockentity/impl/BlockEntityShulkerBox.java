@@ -34,11 +34,7 @@ public class BlockEntityShulkerBox extends BlockEntitySpawnable implements Inven
             this.namedTag.putList(new ListTag<CompoundTag>("Items"));
         }
 
-        ListTag<CompoundTag> list = (ListTag<CompoundTag>) this.namedTag.getList("Items");
-        for (CompoundTag compound : list.getAll()) {
-            Item item = NBTIO.getItemHelper(compound);
-            this.inventory.slots.put(compound.getByte("Slot"), item);
-        }
+        this.inventory.loadItemsFromNBT(this.namedTag.getList("Items", CompoundTag.class));
 
         if (!this.namedTag.contains("facing")) {
             this.namedTag.putByte("facing", 0);
