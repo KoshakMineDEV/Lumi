@@ -53,6 +53,9 @@ public class EntityDrowned extends EntityCreature {
         } else if (!this.namedTag.getBoolean("HandItemSet")) {
             this.setRandomTool();
         }
+        if (this.tool != null) {
+            this.tool.autoAssignStackNetworkId();
+        }
     }
 
     @Override

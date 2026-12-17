@@ -7,6 +7,9 @@ import cn.nukkit.level.vibration.VanillaVibrationTypes;
 import cn.nukkit.level.vibration.VibrationEvent;
 import cn.nukkit.math.NukkitMath;
 import cn.nukkit.math.Vector3;
+import cn.nukkit.nbt.NBTIO;
+import cn.nukkit.nbt.tag.CompoundTag;
+import cn.nukkit.nbt.tag.ListTag;
 import cn.nukkit.network.protocol.ContainerClosePacket;
 import cn.nukkit.network.protocol.ContainerOpenPacket;
 import cn.nukkit.network.protocol.types.inventory.ContainerType;
@@ -32,6 +35,13 @@ public abstract class ContainerInventory extends BaseInventory {
 
     public ContainerInventory(InventoryHolder holder, InventoryType type, Map<Integer, Item> items, Integer overrideSize, String overrideTitle) {
         super(holder, type, items, overrideSize, overrideTitle);
+    }
+
+    public void loadItemsFromNBT(ListTag<CompoundTag> items) {
+        for (CompoundTag compound : items.getAll()) {
+            Item item = NBTIO.getItemHelper(compound);
+            this.slots.put(compound.getByte("Slot"), item.autoAssignStackNetworkId());
+        }
     }
 
     @Override

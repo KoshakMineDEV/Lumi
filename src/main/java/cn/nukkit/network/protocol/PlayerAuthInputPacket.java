@@ -73,6 +73,8 @@ public class PlayerAuthInputPacket extends DataPacket {
 
     @Override
     public void decode() {
+        this.itemStackRequest = null;
+        this.inputData.clear();
         this.pitch = this.getLFloat();
         this.yaw = this.getLFloat();
         this.position = this.getVector3f();
@@ -87,7 +89,10 @@ public class PlayerAuthInputPacket extends DataPacket {
                 for (int i = 0; i < Math.min(count, 256); i++) {
                     int ordinal = this.getVarInt();
                     if (ordinal >= 0 && ordinal < AuthInputAction.size()) {
-                        this.inputData.add(AuthInputAction.from(ordinal));
+                        AuthInputAction action = AuthInputAction.from(ordinal, this.protocol);
+                        if (action != null) {
+                            this.inputData.add(action);
+                        }
                     }
                 }
             }
@@ -98,7 +103,7 @@ public class PlayerAuthInputPacket extends DataPacket {
             }
         }
 
-        this.inputMode = InputMode.fromOrdinal((int) this.getUnsignedVarInt());
+        this.inputMode = InputMode.fromOrdinal((int) this.getUnsignedVarInt(), this.protocol);
         this.playMode = ClientPlayMode.fromOrdinal((int) this.getUnsignedVarInt());
         this.interactionModel = AuthInteractionModel.fromOrdinal(v2168 ? this.getVarInt() : (int) this.getUnsignedVarInt());
         if (protocol >= ProtocolInfo.v1_21_40) {
@@ -150,7 +155,7 @@ public class PlayerAuthInputPacket extends DataPacket {
 
     private void decodeBlockActions(int arraySize) {
         for (int i = 0; i < arraySize; i++) {
-            PlayerActionType type = PlayerActionType.fromOrNull(this.getVarInt());
+            PlayerActionType type = PlayerActionType.fromOrNull(this.getVarInt(), this.protocol);
             if (type == null) throw new UnsupportedOperationException("Unknown player block action type");
             switch (type) {
                 case START_DESTROY_BLOCK, ABORT_DESTROY_BLOCK, CRACK_BLOCK, PREDICT_DESTROY_BLOCK, CONTINUE_DESTROY_BLOCK ->

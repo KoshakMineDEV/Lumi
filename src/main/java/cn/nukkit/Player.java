@@ -45,6 +45,8 @@ import cn.nukkit.event.server.DataPacketReceiveEvent;
 import cn.nukkit.event.server.DataPacketSendEvent;
 import cn.nukkit.form.window.FormWindow;
 import cn.nukkit.form.window.FormWindowDialog;
+import cn.nukkit.inventory.request.ItemStackRequestHandler;
+import cn.nukkit.network.protocol.types.inventory.itemstack.request.ItemStackRequest;
 import cn.nukkit.inventory.*;
 import cn.nukkit.inventory.transaction.*;
 import cn.nukkit.item.*;
@@ -66,10 +68,12 @@ import cn.nukkit.metadata.MetadataValue;
 import cn.nukkit.nbt.NBTIO;
 import cn.nukkit.nbt.tag.*;
 import cn.nukkit.network.SourceInterface;
+import cn.nukkit.network.encryption.LoginChainVerifier;
 import cn.nukkit.network.process.DataPacketManager;
 import cn.nukkit.network.protocol.*;
 import cn.nukkit.network.protocol.types.*;
 import cn.nukkit.network.session.NetworkPlayerSession;
+import cn.nukkit.network.session.NetherNetPlayerSession;
 import cn.nukkit.permission.PermissibleBase;
 import cn.nukkit.permission.Permission;
 import cn.nukkit.permission.PermissionAttachment;
@@ -162,6 +166,7 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
     public static final int SMITHING_WINDOW_ID = 6;
     public static final int GRINDSTONE_WINDOW_ID = 7;
     public static final int STONECUTTER_WINDOW_ID = 8;
+    public static final int CARTOGRAPHY_WINDOW_ID = 9;
     /**
      * @since 649 1.20.60
      * 自1.20.60开始，需要发送ContainerOpenPacket给玩家才能正常打开讲台上的书
@@ -184,6 +189,8 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
 
     public boolean playedBefore;
     public boolean spawned = false;
+    private final Set<Integer> inventoryRequestIds = new HashSet<>();
+    private int inventoryRequestTick = -1;
     public boolean loggedIn = false;
     protected boolean loginVerified = false;
     private int unverifiedPackets;
@@ -353,6 +360,7 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
 
     protected Cache<String, FormWindowDialog> dialogWindows = CacheBuilder.newBuilder().expireAfterAccess(5, TimeUnit.MINUTES).build();
 
+    private LoginChainVerifier.Verification pendingLoginVerification;
     protected AsyncTask preLoginEventTask = null;
     protected boolean shouldLogin = false;
     protected boolean shouldPack = false;
@@ -1357,6 +1365,8 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
             return false;
         }
 
+        BundleInventory.sendContents(this, packet);
+
         if (Nukkit.DEBUG > 2) {
             log.trace("Outbound {}: {}", this.getName(), packet);
         }
@@ -1585,6 +1595,10 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
             return false;
         }
 
+        TradeInventory tradeInventory = this.getTradeInventory();
+        if (tradeInventory != null) {
+            this.removeWindow(tradeInventory);
+        }
         this.gamemode = gamemode;
 
         List<Player> updatePlayers = this.hasSpawned.values().stream().filter(p -> p != this).toList();
@@ -1872,7 +1886,8 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
             }
         }
 
-        if (this.getFreezingTicks() < 140 && powderSnow) {
+        boolean freezing = powderSnow || this.shouldFreezeFromEffect();
+        if (this.getFreezingTicks() < 140 && freezing) {
             if (getFreezingTicks() == 0) {
                 this.setSprinting(false);
             }
@@ -1882,7 +1897,7 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
                 this.addMovementSpeedModifier(new EntityMovementSpeedModifier("minecraft:freezing", getFreezingTicks() * (float) -3.58e-4, EntityMovementSpeedModifier.Operation.ADD));
             }
         }
-        if (!powderSnow) {
+        if (!freezing) {
             if (this.getFreezingTicks() > 0) {
                 this.addFreezingTicks(-1);
                 this.addMovementSpeedModifier(new EntityMovementSpeedModifier("minecraft:freezing", getFreezingTicks() * (float) -3.58e-4, EntityMovementSpeedModifier.Operation.ADD));
@@ -2803,7 +2818,7 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
             this.forceDataPacket(dimensionDataPacket, null);
         }
 
-        if (this.protocol >= ProtocolInfo.v1_26_50) {
+        if (this.protocol >= ProtocolInfo.v1_21_120) {
             this.forceDataPacket(JigsawStructureDataPacket.getCachedPacket(), null);
         }
 
@@ -2838,6 +2853,7 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
                 startGamePacket.lightningLevel = this.getLevel().getThunderTime();
             }
         }
+        startGamePacket.isInventoryServerAuthoritative = this.isInventoryServerAuthoritative();
         startGamePacket.isMovementServerAuthoritative = this.isMovementServerAuthoritative();
         startGamePacket.isServerAuthoritativeBlockBreaking = this.isServerAuthoritativeBlockBreaking();
         if (protocol >= ProtocolInfo.v1_26_50) {
@@ -2859,16 +2875,17 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
 
         try {
             //注册实体属性
-            for (SyncEntityPropertyPacket pk : EntityProperty.getPacketCache()) {
+            for (SyncEntityPropertyPacket pk : EntityProperty.getPacketCache(this.protocol)) {
                 this.dataPacket(pk);
             }
             ItemComponentPacket itemComponentPacket = new ItemComponentPacket();
             if (this.protocol >= ProtocolInfo.v1_21_60) {
-                Collection<ItemComponentPacket.ItemDefinition> vanillaItems = RuntimeItems.getMapping(this.protocol).getVanillaItemDefinitions();
+                RuntimeItemMapping mapping = RuntimeItems.getMapping(this.protocol);
+                Collection<ItemComponentPacket.ItemDefinition> vanillaItems = mapping.getVanillaItemDefinitions();
                 Set<Entry<String, CustomItemDefinition>> itemDefinitions = Registries.ITEM.getCustomItemDefinition().entrySet();
                 List<ItemComponentPacket.ItemDefinition> entries = new ArrayList<>(vanillaItems.size() + itemDefinitions.size());
                 entries.addAll(vanillaItems);
-                if (this.server.getSettings().features().enableExperimentMode() && !itemDefinitions.isEmpty()) {
+                if (this.server.getSettings().features().enableExperimentMode()) {
                     for (Entry<String, CustomItemDefinition> entry : itemDefinitions) {
                         try {
                             Item item = Item.get(entry.getKey());
@@ -2881,6 +2898,15 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
                             ));
                         } catch (Exception e) {
                             log.error("ItemComponentPacket encoding error", e);
+                        }
+                    }
+                    if (this.protocol >= ProtocolInfo.v1_26_70) {
+                        for (RuntimeItemMapping.RuntimeEntry entry : mapping.getItemPaletteEntries()) {
+                            if (entry.isCustomItem() && !Registries.ITEM.getCustomItemDefinition()
+                                    .containsKey(entry.getIdentifier())) {
+                                entries.add(new ItemComponentPacket.ItemDefinition(
+                                        entry.getIdentifier(), entry.getRuntimeId(), false, 2, null));
+                            }
                         }
                     }
                 }
@@ -3672,6 +3698,10 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
     }
 
     public void close(TextContainer message, String reason, boolean notify) {
+        if (this.pendingLoginVerification != null) {
+            this.pendingLoginVerification.cancel();
+            this.pendingLoginVerification = null;
+        }
         if (this.connected && !this.closed) {
             if (notify && !reason.isEmpty()) {
                 DisconnectPacket pk = new DisconnectPacket();
@@ -4820,7 +4850,8 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
 
     public Optional<Inventory> getTopWindow() {
         for (Entry<Inventory, Integer> entry : this.windows.entrySet()) {
-            if (!this.permanentWindows.contains(entry.getValue())) {
+            if (!this.permanentWindows.contains(entry.getValue())
+                    && (!this.isInventoryServerAuthoritative() || entry.getValue() != ContainerIds.NONE)) {
                 return Optional.of(entry.getKey());
             }
         }
@@ -4832,6 +4863,10 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
     }
 
     protected void removeWindow(Inventory inventory, boolean isResponse) {
+        if (inventory instanceof TradeInventory trade && this.tradingTransaction != null
+                && this.tradingTransaction.isFor(trade)) {
+            this.tradingTransaction = null;
+        }
         inventory.close(this);
         // TODO: This needs a proper fix
         // Requiring isResponse here causes issues with inventory events and an item duplication glitch
@@ -4875,8 +4910,8 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
 
     public TradeInventory getTradeInventory() {
         for (Inventory inv : this.windows.keySet()) {
-            if (inv instanceof TradeInventory) {
-                return (TradeInventory) inv;
+            if (inv instanceof TradeInventory trade && trade.getViewers().contains(this)) {
+                return trade;
             }
         }
         return null;
@@ -4916,6 +4951,7 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
             this.moveBlockUIContents(Player.BEACON_WINDOW_ID);
             this.moveBlockUIContents(Player.SMITHING_WINDOW_ID);
             this.moveBlockUIContents(Player.STONECUTTER_WINDOW_ID);
+            this.moveBlockUIContents(Player.CARTOGRAPHY_WINDOW_ID);
 
             this.playerUIInventory.clearAll();
 
@@ -5567,6 +5603,36 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
         return this.networkSession;
     }
 
+    protected void beginLoginVerification(LoginPacket packet, Consumer<ClientChainData> completion) {
+        if (this.pendingLoginVerification != null || this.closed || !this.connected) {
+            return;
+        }
+        this.pendingLoginVerification = LoginChainVerifier.shared().submit(packet.getBuffer(), (validated, failure) -> {
+            if (this.pendingLoginVerification == null) {
+                return;
+            }
+            this.pendingLoginVerification = null;
+            if (this.closed || !this.connected || !this.loginPacketReceived || this.loginVerified || this.loggedIn) {
+                return;
+            }
+            if (failure instanceof ClientChainData.TooBigSkinException) {
+                this.close("", "disconnectionScreen.invalidSkin");
+                return;
+            }
+            if (failure != null || validated == null || !validated.isAuthenticationCurrent()) {
+                this.server.getLogger().debug("Rejected login verification from " + this.getAddress()
+                        + " (" + (failure == null ? "expired or missing result" : failure.getClass().getSimpleName()) + ")");
+                this.close("", "disconnectionScreen.invalidName");
+                return;
+            }
+            completion.accept(validated);
+        });
+        if (this.pendingLoginVerification == null) {
+            this.sendPlayStatus(PlayStatusPacket.LOGIN_FAILED_SERVER_FULL, true);
+            this.close("", "disconnectionScreen.serverFull");
+        }
+    }
+
     protected void processPreLogin() {
         this.loginVerified = true;
         final Player playerInstance = this;
@@ -5651,6 +5717,35 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
         }
     }
 
+    public void handleItemStackRequests(List<ItemStackRequest> requests) {
+        if (!this.spawned || !this.isAlive() || requests.isEmpty()) {
+            return;
+        }
+        if (!this.isInventoryServerAuthoritative()) {
+            BundleRequestHandler.handle(this, requests);
+            return;
+        }
+
+        int tick = this.server.getTick();
+        if (this.inventoryRequestTick != tick) {
+            this.inventoryRequestTick = tick;
+            this.inventoryRequestIds.clear();
+        }
+        List<ItemStackRequest> pending = new ArrayList<>(requests.size());
+        for (ItemStackRequest request : requests) {
+            if (this.inventoryRequestIds.add(request.getRequestId())) {
+                pending.add(request);
+            }
+        }
+        if (!pending.isEmpty()) {
+            ItemStackRequestHandler.handleRequests(this, pending);
+        }
+    }
+
+    public boolean isInventoryServerAuthoritative() {
+        return this.server.getSettings().general().serverAuthoritativeInventory();
+    }
+
     public boolean isMovementServerAuthoritative() {
         return this.server.getSettings().general().serverAuthoritativeMovement() == ServerAuthoritativeMovement.SERVER_AUTH;
     }
@@ -5660,7 +5755,7 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
     }
 
     public boolean isEnableNetworkEncryption() {
-        return this.server.getSettings().network().encryption() /*&& loginChainData.isXboxAuthed()*/;
+        return !(this.networkSession instanceof NetherNetPlayerSession) && this.server.getSettings().network().encryption();
     }
 
     protected List<ExperimentData> getExperiments() {

@@ -50,7 +50,17 @@ public enum ContainerType {
     /**
      * @since v630
      */
-    CRAFTER(36);
+    CRAFTER(36),
+    /**
+     * Reserved in v2225, named for the disc press in v2259 (wire value unchanged).
+     */
+    DISC_PRESS(38),
+    /**
+     * In-memory virtual container that is not tied to a block or an entity.
+     *
+     * @since v2259 1.26.70
+     */
+    VIRTUAL_CONTAINER(39);
 
     public static final ContainerType[] VALUES;
 

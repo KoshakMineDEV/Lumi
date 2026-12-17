@@ -112,6 +112,7 @@ public class StartGamePacket extends DataPacket {
     public String worldName;
     public String premiumWorldTemplateId = "";
     public boolean isTrial = false;
+    public boolean isInventoryServerAuthoritative;
     public boolean isMovementServerAuthoritative;
     public boolean isServerAuthoritativeBlockBreaking;
     public long currentTick;
@@ -222,6 +223,9 @@ public class StartGamePacket extends DataPacket {
         this.putVarInt(this.editorWorldType);
         this.putBoolean(this.createdInEditor);
         this.putBoolean(this.exportedFromEditor);
+        if (protocol >= ProtocolInfo.v1_26_60) {
+            this.putByte((byte) 0); // EditorLevelMigrationVersion.LEGACY
+        }
         this.putVarInt(this.dayCycleStopTime);
         if (protocol >= 388) {
             if (protocol >= ProtocolInfo.v1_26_40) {
@@ -374,7 +378,7 @@ public class StartGamePacket extends DataPacket {
             this.put(RuntimeItems.getMapping(protocol).getItemPalette());
         }
         this.putString(this.multiplayerCorrelationId);
-        this.putBoolean(false); // isInventoryServerAuthoritative
+        this.putBoolean(this.isInventoryServerAuthoritative);
         this.putString(""); // serverEngine
         try {
             this.put(NBTIO.writeNetwork(this.playerPropertyData));
