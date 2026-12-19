@@ -147,8 +147,15 @@ public class RCONServer extends Thread {
             return;
         }
 
-        ((Buffer) buffer).flip(); // do not remove the cast
-        this.handle(channel, new RCONPacket(buffer));
+        try {
+            ((Buffer) buffer).flip(); // do not remove the cast
+            this.handle(channel, new RCONPacket(buffer));
+        } catch (Exception exception) {
+            key.cancel();
+            channel.close();
+            this.rconSessions.remove(channel);
+            this.sendQueues.remove(channel);
+        }
     }
 
     private void handle(SocketChannel channel, RCONPacket packet) {

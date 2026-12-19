@@ -25,8 +25,8 @@ public class RCONPacket {
     public RCONPacket(ByteBuffer buffer) throws IOException {
         int size = buffer.getInt();
 
-        if (size > 250000) {
-            throw new RuntimeException("Too big RCON packet: " + size);
+        if (size < 10 || size > 250000) {
+            throw new IOException("Invalid RCON packet size: " + size);
         }
 
         this.id = buffer.getInt();
