@@ -29,7 +29,7 @@ public class ItemWindCharge extends StringItemProjectileBase {
     @Override
     public void onThrown(Player player, EntityProjectile projectile) {
         player.setLastWindChargeThrowingTick();
-        player.getLevel().addLevelSoundEvent(player, LevelSoundEventPacket.SOUND_THROW);
+        player.getLevel().addLevelSoundEvent(player, LevelSoundEventPacket.SOUND_THROW, -1, "minecraft:player", false, false);
     }
 
     @Override

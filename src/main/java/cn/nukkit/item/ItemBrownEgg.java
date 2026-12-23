@@ -25,7 +25,7 @@ public class ItemBrownEgg extends ItemEgg implements StringItem {
 
     @Override
     public void onThrown(Player player, EntityProjectile projectile) {
-        player.getLevel().addLevelSoundEvent(player, LevelSoundEventPacket.SOUND_THROW);
+        player.getLevel().addLevelSoundEvent(player, LevelSoundEventPacket.SOUND_THROW, -1, "minecraft:player", false, false);
     }
 
     @Override
