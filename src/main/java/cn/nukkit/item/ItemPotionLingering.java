@@ -42,7 +42,7 @@ public class ItemPotionLingering extends ItemProjectile {
 
     @Override
     public void onThrown(Player player, EntityProjectile projectile) {
-        player.getLevel().addLevelSoundEvent(player, LevelSoundEventPacket.SOUND_BOW);
+        player.getLevel().addLevelSoundEvent(player, LevelSoundEventPacket.SOUND_THROW);
     }
 
     @Override
