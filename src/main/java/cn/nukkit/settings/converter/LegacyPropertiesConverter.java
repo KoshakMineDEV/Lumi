@@ -186,7 +186,7 @@ public class LegacyPropertiesConverter {
         player.opInGame(this.getPropertyBoolean("op-in-game", player.opInGame()));
         player.forcedSafetyEnchant(this.getPropertyBoolean("forced-safety-enchant", player.forcedSafetyEnchant()));
         player.spaceNameMode(PlayerSettings.SpaceNameMode.valueOf(
-                this.getPropertyString("space-name-mode", player.spaceNameMode().name()).toUpperCase()
+                this.getPropertyString("space-name-mode", player.spaceNameMode().name()).toUpperCase(Locale.ROOT)
         ));
 
         // Performance Settings
