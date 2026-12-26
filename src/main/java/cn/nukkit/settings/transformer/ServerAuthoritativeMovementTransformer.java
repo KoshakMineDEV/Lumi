@@ -6,6 +6,8 @@ import eu.okaeri.configs.serdes.BidirectionalTransformer;
 import eu.okaeri.configs.serdes.SerdesContext;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Locale;
+
 public class ServerAuthoritativeMovementTransformer extends BidirectionalTransformer<String, ServerAuthoritativeMovement> {
 
     @Override
@@ -15,7 +17,7 @@ public class ServerAuthoritativeMovementTransformer extends BidirectionalTransfo
 
     @Override
     public ServerAuthoritativeMovement leftToRight(@NotNull String data, @NotNull SerdesContext serdesContext) {
-        return switch (data.toLowerCase()) {
+        return switch (data.toLowerCase(Locale.ROOT)) {
             case "client-auth" -> ServerAuthoritativeMovement.CLIENT_AUTH;
             case "server-auth-with-rewind" -> ServerAuthoritativeMovement.SERVER_AUTH_WITH_REWIND;
             default -> ServerAuthoritativeMovement.SERVER_AUTH;
