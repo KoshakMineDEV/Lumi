@@ -210,7 +210,11 @@ public class RakNetInterface implements AdvancedSourceInterface {
 
     @Override
     public void blockAddress(InetAddress address, int timeout) {
-        this.channel.pipeline().get(RakServerRateLimiter.class).blockAddress(address, timeout, TimeUnit.SECONDS);
+        if (timeout < 0) {
+            this.blockAddress(address);
+            return;
+        }
+        this.channel.pipeline().get(RakServerRateLimiter.class).blockAddress(address, Math.max(timeout, 1), TimeUnit.SECONDS);
     }
 
     @Override
