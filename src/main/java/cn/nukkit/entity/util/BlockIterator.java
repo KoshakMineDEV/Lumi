@@ -189,6 +189,14 @@ public class BlockIterator implements Iterator<Block> {
             }
         }
 
+        // The ray runs along an edge of the start block, and rounding put it on the other side of that edge.
+        // Both ways around the edge are equally close, so take the one through the start block.
+        if (!startBlockFound && this.currentBlock == 2) {
+            this.vector3Queue[1] = new Vector3(startBlock.x, startBlock.y, startBlock.z);
+            this.currentBlock = 1;
+            startBlockFound = true;
+        }
+
         if (!startBlockFound) {
             throw new IllegalStateException("Start block missed in BlockIterator");
         }
@@ -283,7 +291,7 @@ public class BlockIterator implements Iterator<Block> {
         if (this.secondError > 0 && this.thirdError > 0) {
             this.vector3Queue[2] = this.vector3Queue[0].getSideVec(this.mainFace);
 
-            if ((this.secondStep * this.thirdError) < (this.thirdStep * this.secondError)) {
+            if (((long) this.secondStep * this.thirdError) < ((long) this.thirdStep * this.secondError)) {
                 this.vector3Queue[1] = this.vector3Queue[2].getSideVec(this.secondFace);
                 this.vector3Queue[0] = this.vector3Queue[1].getSideVec(this.thirdFace);
             } else {
