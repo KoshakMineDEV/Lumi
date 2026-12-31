@@ -150,10 +150,11 @@ public class BlockBed extends BlockTransparentMeta implements Faceable, BlockEnt
 
         if (player != null && !isNight && !this.getLevel().isThundering()) {
             Position spawn = Position.fromObject(b.add(0.5, 0.5, 0.5), player.getLevel());
-            if (!player.getSpawn().equals(spawn)) {
+
+            if (!player.getSpawn().equals(spawn) && Server.getInstance().getSettings().features().bedSpawnpoints()) {
                 player.setSpawnBlock(this);
+                player.sendMessage(new TranslationContainer(TextFormat.GRAY + "%tile.bed.respawnSet"));
             }
-            player.sendMessage(new TranslationContainer(TextFormat.GRAY + "%tile.bed.respawnSet"));
             player.sendTranslation("§7%tile.bed.noSleep");
             return true;
         }
@@ -244,6 +245,14 @@ public class BlockBed extends BlockTransparentMeta implements Faceable, BlockEnt
         }
 
         this.getLevel().setBlock(this, Block.get(BlockID.AIR), true, false); // Don't update both parts to prevent duplication bug if there are two fallable blocks on top of the bed
+
+        for (Player player : this.level.getPlayers().values()) {
+            Position spawn = player.getSpawnBlockPosition();
+
+            if (spawn != null && spawn.getLevel() == this.level && (spawn.equals(this) || (secondPart != null && spawn.equals(secondPart)))) {
+                player.setSpawnBlock(null);
+            }
+        }
 
         for (Entity entity : this.level.getNearbyEntities(new SimpleAxisAlignedBB(this, this).grow(2, 1, 2))) {
             if (!(entity instanceof Player player)) {

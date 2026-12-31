@@ -1031,12 +1031,15 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
 
     public Position getSpawn() {
         if (this.spawnBlockPosition != null && this.spawnBlockPosition.isValid()) {
-            return this.spawnBlockPosition;
-        } else if (this.spawnPosition != null && this.spawnPosition.isValid()) {
-            return this.spawnPosition;
-        } else {
-            return this.server.getDefaultLevel().getSafeSpawn();
+            Block spawnBlock = this.spawnBlockPosition.getLevelBlock();
+            if (this.server.getSettings().features().bedSpawnpoints() || spawnBlock == null || spawnBlock.getId() != BlockID.BED_BLOCK) {
+                return this.spawnBlockPosition;
+            }
         }
+        if (this.spawnPosition != null && this.spawnPosition.isValid()) {
+            return this.spawnPosition;
+        }
+        return this.server.getDefaultLevel().getSafeSpawn();
     }
 
     public void checkSpawnBlockPosition() {
@@ -1047,6 +1050,10 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
                 this.sendMessage(new TranslationContainer(TextFormat.GRAY + "%tile." + (this.getLevel().getDimension() == Level.DIMENSION_OVERWORLD ? "bed" : "respawn_anchor") + ".notValid"));
             }
         }
+    }
+
+    public Position getSpawnBlockPosition() {
+        return this.spawnBlockPosition;
     }
 
     protected boolean isValidRespawnBlock(Block block) {
@@ -1440,8 +1447,10 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
         this.setDataProperty(new IntPositionEntityData(DATA_PLAYER_BED_POSITION, (int) pos.x, (int) pos.y, (int) pos.z));
         this.setDataFlag(DATA_PLAYER_FLAGS, DATA_PLAYER_FLAG_SLEEP, true);
 
-        this.setSpawnBlock(pos);
-        this.sendTranslation(TextFormat.GRAY + "%tile.bed.respawnSet");
+        if (server.getSettings().features().bedSpawnpoints()) {
+            this.setSpawnBlock(pos);
+            this.sendTranslation(TextFormat.GRAY + "%tile.bed.respawnSet");
+        }
 
         this.level.sleepTicks = 60;
         this.timeSinceRest = 0;
